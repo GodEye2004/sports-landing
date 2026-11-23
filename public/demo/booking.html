@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12392d">
+  <meta name="description" content="دموی موبایلی رزرو زمین ورزشی در Sports.">
+  <title>رزرو زمین | دموی Sports</title>
+  <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("../assets/vazirmatn-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("../assets/vazirmatn-bold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --forest: #12392d;
+      --forest-deep: #0b2a21;
+      --green: #27794c;
+      --mint: #e8f4eb;
+      --lime: #d7ed9b;
+      --ink: #1b2b21;
+      --muted: #7b8980;
+      --line: #e3ebe4;
+      --paper: #f3f6f2;
+      --white: #fff;
+      --shadow: 0 15px 45px rgb(23 53 38 / 8%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.8; }
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .topbar { background: white; border-bottom: 1px solid var(--line); }
+    .topbar-inner { display: flex; width: min(1120px, calc(100% - 32px)); min-height: 66px; align-items: center; justify-content: space-between; gap: 12px; margin: auto; }
+    .brand { display: flex; align-items: center; gap: 9px; color: var(--forest); font-size: 15px; font-weight: 800; }
+    .brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid #d5e4d7; border-radius: 50%; background: var(--mint); font-size: 17px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .demo-badge { padding: 5px 10px; border-radius: 20px; background: #f4f3e8; color: #77703a; font-size: 9px; font-weight: 700; }
+    .back-link { color: #718078; font-size: 10px; font-weight: 700; }
+    .page { width: min(1120px, calc(100% - 32px)); margin: auto; padding: 31px 0 55px; }
+    .intro { max-width: 720px; margin: 0 auto 23px; text-align: center; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 800; }
+    h1 { margin: 5px 0 5px; color: var(--forest); font-size: clamp(24px, 5vw, 35px); line-height: 1.5; }
+    .intro p { margin: 0; color: var(--muted); font-size: 12px; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, 510px) minmax(230px, 1fr); align-items: start; justify-content: center; gap: 18px; }
+    .phone { overflow: hidden; border: 1px solid #dfe8df; border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+    .phone-head { display: flex; align-items: center; justify-content: space-between; padding: 15px 17px 13px; border-bottom: 1px solid #edf1ed; }
+    .club-name { color: var(--forest); font-size: 12px; font-weight: 800; }
+    .club-caption { display: block; color: #97a39a; font-size: 9px; font-weight: 400; }
+    .status { display: inline-flex; align-items: center; gap: 5px; color: #33784b; font-size: 9px; font-weight: 700; }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; background: #57aa69; content: ""; }
+    .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 13px 17px 0; }
+    .progress span { height: 4px; border-radius: 5px; background: #edf1ed; }
+    .progress span.done { background: #489360; }
+    .booking-content { padding: 16px 17px 19px; }
+    .booking-title { margin: 0 0 3px; color: var(--forest); font-size: 16px; }
+    .booking-hint { margin: 0 0 15px; color: var(--muted); font-size: 10px; }
+    .group { margin-top: 16px; }
+    .group-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #394a3d; font-size: 10px; font-weight: 800; }
+    .group-title small { color: #98a39a; font-size: 9px; font-weight: 400; }
+    .sports { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .sport-option { display: grid; min-height: 70px; align-content: center; justify-items: center; gap: 2px; padding: 7px 4px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: #637067; }
+    .sport-option span { font-size: 20px; line-height: 1.4; }
+    .sport-option strong { font-size: 9px; }
+    .sport-option.active { border-color: #9dc7a3; background: #f1f8f1; color: #286e43; box-shadow: inset 0 0 0 1px #dceede; }
+    .courts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .court-option, .date-option { border: 1px solid var(--line); border-radius: 9px; background: white; color: #5e6d62; font-size: 9px; }
+    .court-option { padding: 8px 11px; }
+    .court-option.active, .date-option.active { border-color: #84b98b; background: var(--mint); color: #246a3e; font-weight: 800; }
+    .dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .date-option { display: grid; min-height: 54px; align-content: center; justify-items: center; padding: 5px 3px; }
+    .date-option small { color: inherit; font-size: 8px; opacity: .75; }
+    .date-option strong { font-size: 10px; }
+    .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .time-option { min-height: 38px; border: 1px solid #d9e7dc; border-radius: 9px; background: #f8fbf8; color: #386e47; font-size: 10px; font-weight: 700; }
+    .time-option:hover { border-color: #81b78a; background: #edf7ee; }
+    .time-option.active { border-color: var(--forest); background: var(--forest); color: white; }
+    .time-option:disabled { border-color: #edf0ed; background: #f4f5f4; color: #b0b9b2; cursor: not-allowed; text-decoration: line-through; }
+    .summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; padding: 10px 12px; border: 1px solid #deebe0; border-radius: 10px; background: #f7fbf7; }
+    .summary-label { color: var(--muted); font-size: 9px; }
+    .summary-value { color: var(--forest); font-size: 10px; font-weight: 800; }
+    .customer-form { display: grid; gap: 10px; margin-top: 16px; }
+    .field label { display: block; margin-bottom: 5px; color: #435247; font-size: 9px; font-weight: 800; }
+    .field input { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #dfe8df; border-radius: 9px; background: #fbfcfb; color: var(--ink); font-size: 11px; }
+    .field input:focus { border-color: #83b58c; outline: 2px solid rgb(96 161 107 / 18%); }
+    .field input::placeholder { color: #a4aea7; }
+    .consent { display: flex; align-items: flex-start; gap: 8px; color: #69776d; font-size: 9px; }
+    .consent input { accent-color: var(--green); }
+    .submit { display: flex; width: 100%; min-height: 45px; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; border: 0; border-radius: 10px; background: var(--forest); color: white; font-size: 11px; font-weight: 800; }
+    .submit:hover { background: #1e5037; }
+    .price-note { margin: -4px 0 0; color: #99a39b; text-align: center; font-size: 8px; }
+    .side-column { display: grid; gap: 12px; }
+    .side-card { padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: var(--shadow); }
+    .side-card h2 { margin: 0 0 7px; color: var(--forest); font-size: 13px; }
+    .side-card p { margin: 0; color: var(--muted); font-size: 10px; }
+    .sms-preview { margin-top: 12px; padding: 12px; border: 1px dashed #cbdccc; border-radius: 11px; background: #f8fbf8; }
+    .sms-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; color: #3c6745; font-size: 9px; font-weight: 800; }
+    .sms-chip { padding: 2px 6px; border-radius: 5px; background: #edf3df; color: #7b763b; font-size: 8px; }
+    .sms-text { color: #58675d; font-size: 9px; line-height: 1.9; }
+    .notice-list { display: grid; gap: 9px; margin-top: 12px; }
+    .notice-item { display: flex; align-items: flex-start; gap: 8px; color: #647168; font-size: 9px; }
+    .notice-icon { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border-radius: 7px; background: var(--mint); color: var(--green); font-size: 12px; }
+    .disclaimer { margin-top: 12px !important; padding-top: 10px; border-top: 1px solid #edf1ed; font-size: 9px !important; }
+    .confirmation { padding: 29px 19px; text-align: center; }
+    .success-icon { display: grid; width: 62px; height: 62px; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: var(--mint); color: #2f8850; font-size: 28px; }
+    .confirmation h2 { margin: 0 0 5px; color: var(--forest); font-size: 20px; }
+    .confirmation > p { margin: 0; color: var(--muted); font-size: 10px; }
+    .booking-ticket { margin-top: 17px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfb; text-align: right; }
+    .ticket-row { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #edf1ed; font-size: 9px; }
+    .ticket-row:last-child { border-bottom: 0; }
+    .ticket-row span:first-child { color: var(--muted); }
+    .ticket-row strong { color: var(--forest); }
+    .confirmation .sms-preview { text-align: right; }
+    .confirmation .submit { margin-top: 15px; }
+    .step-dots { display: flex; justify-content: center; gap: 5px; margin-top: 13px; }
+    .step-dots span { width: 6px; height: 6px; border-radius: 5px; background: #e7ece7; }
+    .step-dots span:first-child { width: 18px; background: #5b9e68; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 510px); padding-top: 22px; }
+      .topbar-inner { width: calc(100% - 24px); min-height: 58px; }
+      .demo-layout { grid-template-columns: 1fr; gap: 12px; }
+      .side-column { grid-row: 2; }
+      .phone { border-radius: 19px; }
+      .intro { margin-bottom: 17px; }
+      .intro p { font-size: 10px; }
+      .side-column { grid-template-columns: 1fr; }
+      .side-card { padding: 14px; }
+    }
+    @media (max-width: 380px) {
+      .page { width: calc(100% - 16px); padding-top: 16px; }
+      .topbar-inner { width: calc(100% - 20px); }
+      .top-actions { gap: 7px; }
+      .demo-badge { padding-inline: 7px; font-size: 8px; }
+      .back-link { font-size: 9px; }
+      .booking-content { padding-inline: 13px; }
+      .sports { gap: 5px; }
+      .sport-option { min-height: 64px; }
+      .times { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◉</span> Sports</a>
+      <div class="top-actions"><span class="demo-badge">دموی نمایشی</span><a class="back-link" href="index.html">پنل مدیریت ←</a></div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="intro">
+      <div class="eyebrow">نمای مشتری · رزرو موبایلی</div>
+      <h1>رزرو زمین، ساده و سریع</h1>
+      <p>رشته، زمین و سانس دلخواه را انتخاب کنید و تجربه رزرو آنلاین را ببینید.</p>
+    </div>
+    <div class="demo-layout">
+      <section class="phone" aria-label="فرم رزرو آزمایشی">
+        <div class="phone-head">
+          <div class="club-name">باشگاه ورزشی Sports<span class="club-caption">مجموعه ورزشی چندرشته‌ای</span></div>
+          <span class="status">آماده رزرو</span>
+        </div>
+        <div class="progress" aria-label="مراحل رزرو"><span class="done"></span><span></span><span></span></div>
+        <div id="booking-stage" class="booking-content">
+          <h2 class="booking-title">انتخاب سانس</h2>
+          <p class="booking-hint">زمین و ساعت مناسب خود را انتخاب کنید.</p>
+          <div class="group">
+            <div class="group-title">رشته ورزشی <small>مرحله ۱ از ۳</small></div>
+            <div class="sports" id="sports">
+              <button class="sport-option active" type="button" data-sport="padel"><span aria-hidden="true">🏓</span><strong>پدل</strong></button>
+              <button class="sport-option" type="button" data-sport="tennis"><span aria-hidden="true">🎾</span><strong>تنیس</strong></button>
+              <button class="sport-option" type="button" data-sport="squash"><span aria-hidden="true">◉</span><strong>اسکواش</strong></button>
+              <button class="sport-option" type="button" data-sport="pickleball"><span aria-hidden="true">🥎</span><strong>پیکل‌بال</strong></button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-title">انتخاب زمین</div>
+            <div class="courts" id="courts"></div>
+          </div>
+          <div class="group">
+            <div class="group-title">انتخاب روز <small>آذر ۱۴۰۵</small></div>
+            <div class="dates" id="dates">
+              <button class="date-option active" type="button" data-date="۰۲"><small>دوشنبه</small><strong>۲ آذر</strong></button>
+              <button class="date-option" type="button" data-date="۰۳"><small>سه‌شنبه</small><strong>۳ آذر</strong></button>
+              <button class="date-option" type="button" data-date="۰۴"><small>چهارشنبه</small><strong>۴ آذر</strong></button>
+              <button class="date-option" type="button" data-date="۰۵"><small>پنجشنبه</small><strong>۵ آذر</strong></button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-title">سانس‌های آزاد <small>هر سانس ۱ ساعت</small></div>
+            <div class="times" id="times"></div>
+          </div>
+          <div class="summary" aria-live="polite">
+            <span class="summary-label">انتخاب شما</span>
+            <span class="summary-value" id="selection-summary">پدل · زمین A · دوشنبه ۲ آذر · سانس را انتخاب کنید</span>
+          </div>
+          <form class="customer-form" id="reservation-form">
+            <div class="group-title">اطلاعات تماس <small>مرحله ۲ از ۳</small></div>
+            <div class="field"><label for="customer-name">نام و نام خانوادگی</label><input id="customer-name" name="name" autocomplete="name" required placeholder="نام شما"></div>
+            <div class="field"><label for="customer-phone">شماره موبایل</label><input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9۰-۹٠-٩]{10,13}" placeholder="۰۹۱۲۱۲۳۴۵۶۷"></div>
+            <label class="consent"><input type="checkbox" name="sms" checked><span>ارسال پیامک تأیید رزرو و یادآوری پیش از سانس را می‌پذیرم.</span></label>
+            <button class="submit" type="submit">تأیید رزرو آزمایشی <span aria-hidden="true">←</span></button>
+            <p class="price-note">این دمو پرداخت واقعی ندارد؛ هزینه نمونه سانس: ۱٬۲۰۰٬۰۰۰ تومان</p>
+          </form>
+        </div>
+      </section>
+      <aside class="side-column">
+        <section class="side-card">
+          <h2>رزرو آنلاین در چند قدم</h2>
+          <p>مشتری خودش رشته، زمین و سانس را انتخاب می‌کند و اطلاعات رزروش را یک‌جا می‌بیند.</p>
+          <div class="notice-list">
+            <div class="notice-item"><span class="notice-icon" aria-hidden="true">▦</span><span>نمایش سانس‌های آزاد و انتخاب آسان روی موبایل</span></div>
+            <div class="notice-item"><span class="notice-icon" aria-hidden="true">✓</span><span>خلاصه روشن زمان، زمین و اطلاعات تماس قبل از تأیید</span></div>
+            <div class="notice-item"><span class="notice-icon" aria-hidden="true">◷</span><span>پیامک تأیید و یادآوری، پس از اتصال پنل پیامکی</span></div>
+          </div>
+        </section>
+        <section class="side-card">
+          <h2>نمونه پیامک اطلاع‌رسانی</h2>
+          <p>در نسخه واقعی، مشتری می‌تواند پیام تأیید و یادآوری سانس را دریافت کند.</p>
+          <div class="sms-preview">
+            <div class="sms-top"><span>Sports Club</span><span class="sms-chip">پیش‌نمایش</span></div>
+            <div class="sms-text">رزرو شما برای زمین پدل در روز دوشنبه ساعت ۱۸:۰۰ ثبت شد. منتظر دیدارتان هستیم!</div>
+          </div>
+          <p class="disclaimer">ارسال واقعی پیامک در این نسخه فعال نیست و به اتصال سرویس پیامکی نیاز دارد.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const sportCourts = {
+      padel: { label: "پدل", courts: ["زمین A", "زمین B"] },
+      tennis: { label: "تنیس", courts: ["زمین A", "زمین B"] },
+      squash: { label: "اسکواش", courts: ["زمین A", "زمین B", "زمین C"] },
+      pickleball: { label: "پیکل‌بال", courts: ["زمین A"] },
+    };
+    const availableTimes = ["۰۸:۰۰", "۰۹:۰۰", "۱۰:۰۰", "۱۱:۰۰", "۱۲:۰۰", "۱۳:۰۰", "۱۴:۰۰", "۱۵:۰۰", "۱۶:۰۰", "۱۷:۰۰", "۱۸:۰۰", "۱۹:۰۰", "۲۰:۰۰"];
+    const state = { sport: "padel", court: "زمین A", date: "۰۲", time: "" };
+    const courts = document.querySelector("#courts");
+    const times = document.querySelector("#times");
+    const summary = document.querySelector("#selection-summary");
+    const stage = document.querySelector("#booking-stage");
+    const progress = document.querySelector(".progress");
+
+    function renderCourts() {
+      const current = sportCourts[state.sport];
+      if (!current.courts.includes(state.court)) state.court = current.courts[0];
+      courts.innerHTML = current.courts.map(court => `<button class="court-option ${state.court === court ? "active" : ""}" type="button" data-court="${court}">${current.label} · ${court}</button>`).join("");
+    }
+
+    function renderTimes() {
+      times.innerHTML = availableTimes.map((time, index) => {
+        const unavailable = (index === 2 || index === 8) && state.date === "۰۲";
+        const nextHour = availableTimes[index + 1] || "۲۱:۰۰";
+        return `<button class="time-option ${state.time === time ? "active" : ""}" type="button" data-time="${time}" ${unavailable ? "disabled" : ""} aria-label="${time} تا ${nextHour}${unavailable ? "، رزرو شده" : ""}">${time}</button>`;
+      }).join("");
+    }
+
+    function renderSummary() {
+      const sport = sportCourts[state.sport].label;
+      const date = document.querySelector(".date-option.active strong").textContent;
+      summary.textContent = `${sport} · ${state.court} · ${date} · ${state.time ? `${state.time} تا ${availableTimes[availableTimes.indexOf(state.time) + 1] || "۲۱:۰۰"}` : "سانس را انتخاب کنید"}`;
+    }
+
+    document.querySelector("#sports").addEventListener("click", event => {
+      const button = event.target.closest("[data-sport]");
+      if (!button) return;
+      state.sport = button.dataset.sport;
+      state.time = "";
+      document.querySelectorAll(".sport-option").forEach(option => option.classList.toggle("active", option === button));
+      renderCourts();
+      renderTimes();
+      renderSummary();
+    });
+
+    courts.addEventListener("click", event => {
+      const button = event.target.closest("[data-court]");
+      if (!button) return;
+      state.court = button.dataset.court;
+      courts.querySelectorAll(".court-option").forEach(option => option.classList.toggle("active", option === button));
+      renderSummary();
+    });
+
+    document.querySelector("#dates").addEventListener("click", event => {
+      const button = event.target.closest("[data-date]");
+      if (!button) return;
+      state.date = button.dataset.date;
+      state.time = "";
+      document.querySelectorAll(".date-option").forEach(option => option.classList.toggle("active", option === button));
+      renderTimes();
+      renderSummary();
+    });
+
+    times.addEventListener("click", event => {
+      const button = event.target.closest("[data-time]");
+      if (!button || button.disabled) return;
+      state.time = button.dataset.time;
+      renderTimes();
+      renderSummary();
+    });
+
+    document.querySelector("#reservation-form").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!state.time) {
+        document.querySelector("#times").scrollIntoView({ behavior: "smooth", block: "center" });
+        document.querySelector("#times").setAttribute("aria-label", "ابتدا یک سانس آزاد انتخاب کنید");
+        return;
+      }
+      const data = new FormData(event.currentTarget);
+      const customerName = String(data.get("name") || "").trim();
+      const phone = String(data.get("phone") || "").trim();
+      if (!customerName || !phone) return;
+      const dateLabel = document.querySelector(".date-option.active strong").textContent;
+      const timeLabel = `${state.time} تا ${availableTimes[availableTimes.indexOf(state.time) + 1] || "۲۱:۰۰"}`;
+      const smsEnabled = data.get("sms") === "on";
+      const safeName = customerName.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+      const safePhone = phone.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+      const sport = sportCourts[state.sport].label;
+      progress.innerHTML = '<span class="done"></span><span class="done"></span><span class="done"></span>';
+      stage.innerHTML = `<section class="confirmation" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>رزرو آزمایشی ثبت شد</h2>
+        <p>${safeName} عزیز، جزئیات رزرو شما آماده است.</p>
+        <div class="booking-ticket">
+          <div class="ticket-row"><span>کد پیگیری</span><strong>SP-۱۴۰۵-۰۲۸۴</strong></div>
+          <div class="ticket-row"><span>رشته و زمین</span><strong>${sport} · ${state.court}</strong></div>
+          <div class="ticket-row"><span>تاریخ و ساعت</span><strong>${dateLabel} · ${timeLabel}</strong></div>
+          <div class="ticket-row"><span>مبلغ نمونه</span><strong>۱٬۲۰۰٬۰۰۰ تومان</strong></div>
+        </div>
+        <div class="sms-preview">
+          <div class="sms-top"><span>${smsEnabled ? "یادآوری پیامکی انتخاب شد" : "یادآوری پیامکی خاموش است"}</span><span class="sms-chip">دمو</span></div>
+          <div class="sms-text">${smsEnabled ? `در نسخه واقعی، پیامک تأیید و یادآوری برای ${safePhone} ارسال می‌شود.` : "در نسخه واقعی، پیامک برای این رزرو ارسال نخواهد شد."}</div>
+        </div>
+        <button class="submit" type="button" id="new-reservation">ثبت رزرو دیگر</button>
+        <div class="step-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="price-note">این صفحه فقط نمایشی است؛ رزرو، پرداخت و پیامک واقعی ثبت یا ارسال نمی‌شود.</p>
+      </section>`;
+      stage.querySelector("#new-reservation").addEventListener("click", () => window.location.reload());
+    });
+
+    renderCourts();
+    renderTimes();
+    renderSummary();
+  </script>
+</body>
+</html>
