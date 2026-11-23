@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sports؛ سامانه یکپارچه مدیریت مجموعه‌های ورزشی، رزرو زمین، مدیریت کافه و گزارش‌های مدیریتی.">
+  <meta name="theme-color" content="#12392d">
+  <title>Sports | مدیریت هوشمند مجموعه ورزشی</title>
+  <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("assets/vazirmatn-regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("assets/vazirmatn-bold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 700 900;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --forest: #12392d;
+      --forest-deep: #0b2a21;
+      --green: #23734d;
+      --mint: #e8f4eb;
+      --lime: #d7ed9b;
+      --ink: #172a22;
+      --muted: #718078;
+      --line: #e1e9e3;
+      --paper: #f7f9f6;
+      --white: #fff;
+      --shadow: 0 20px 55px rgb(22 53 39 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      line-height: 1.85;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1180px, calc(100% - 44px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 10px;
+      right: 10px;
+      padding: 10px 16px;
+      transform: translateY(-150%);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--forest);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(225 233 227 / 80%);
+      background: rgb(255 255 255 / 92%);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid #d6e4d8;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--forest);
+      font-size: 19px;
+    }
+    .brand-name { color: var(--forest); font-size: 18px; font-weight: 800; line-height: 1.35; }
+    .brand-name small {
+      display: block;
+      margin-top: 3px;
+      color: #849188;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      direction: ltr;
+      text-align: right;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+    .nav-links a { color: #5f6e65; font-size: 13px; font-weight: 700; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--forest);
+      cursor: pointer;
+      font-size: 21px;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--forest); color: var(--white); box-shadow: 0 8px 18px rgb(18 57 45 / 16%); }
+    .btn-primary:hover { background: #1c503b; }
+    .btn-light { border-color: #d8e5da; background: var(--white); color: var(--forest); }
+    .btn-light:hover { background: #f3f8f3; }
+    .btn-lime { background: var(--lime); color: var(--forest-deep); }
+    .btn-lime:hover { background: #e2f4b2; }
+    :focus-visible { outline: 3px solid #82b969; outline-offset: 3px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(58px, 8vw, 104px) 0 78px;
+      background:
+        radial-gradient(ellipse at 92% 10%, rgb(116 160 91 / 22%), transparent 34%),
+        linear-gradient(125deg, #0b2a21 0%, #12392d 57%, #194634 100%);
+      color: var(--white);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgb(215 237 155 / 13%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before { top: -340px; left: -100px; box-shadow: 0 0 0 58px rgb(215 237 155 / 4%), 0 0 0 116px rgb(215 237 155 / 3%); }
+    .hero::after { right: -390px; bottom: -390px; width: 560px; height: 560px; }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 88px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .eyebrow::before { width: 25px; height: 2px; background: var(--lime); content: ""; }
+    h1 {
+      max-width: 610px;
+      margin: 15px 0 17px;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -.8px;
+      line-height: 1.45;
+    }
+    .hero-copy > p { max-width: 570px; margin: 0; color: #d0dfd5; font-size: clamp(14px, 1.4vw, 16px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 25px; color: #c1d3c7; font-size: 11px; }
+    .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-proof span::before { color: var(--lime); content: "✓"; font-weight: 800; }
+    .hero-visual { position: relative; min-width: 0; }
+    .visual-glow {
+      position: absolute;
+      inset: 12% 9% -8%;
+      border-radius: 32px;
+      background: #b8d981;
+      filter: blur(52px);
+      opacity: .14;
+    }
+    .dashboard-frame {
+      position: relative;
+      overflow: hidden;
+      padding: 9px;
+      border: 1px solid rgb(255 255 255 / 27%);
+      border-radius: 20px;
+      background: rgb(255 255 255 / 12%);
+      box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+      transform: rotate(-1.3deg);
+    }
+    .dashboard-frame img { width: 100%; aspect-ratio: 1.78; border-radius: 13px; object-fit: cover; object-position: center top; }
+    .floating-stat {
+      position: absolute;
+      right: -25px;
+      bottom: 23px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+    }
+    .floating-icon { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 11px; background: var(--mint); color: var(--green); font-size: 19px; }
+    .floating-stat b { display: block; font-size: 15px; line-height: 1.3; }
+    .floating-stat small { color: var(--muted); font-size: 10px; }
+
+    .trust-row { padding: 24px 0; border-bottom: 1px solid var(--line); background: var(--white); }
+    .trust-inner { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 70px); flex-wrap: wrap; }
+    .trust-item { display: inline-flex; align-items: center; gap: 9px; color: #67766c; font-size: 12px; font-weight: 700; }
+    .trust-item b { color: var(--forest); font-size: 17px; }
+    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: #62a570; }
+
+    section { padding: clamp(64px, 8vw, 98px) 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 38px; text-align: center; }
+    .section-kicker { color: var(--green); font-size: 12px; font-weight: 800; }
+    h2 { margin: 7px 0 10px; color: var(--forest); font-size: clamp(27px, 3.6vw, 39px); font-weight: 800; line-height: 1.55; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .benefit-card, .feature-card, .step-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 7px 24px rgb(22 53 39 / 3%);
+    }
+    .benefit-card { min-height: 204px; padding: 24px; }
+    .icon-box { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: var(--mint); color: var(--forest); font-size: 23px; }
+    .benefit-card h3, .feature-card h3, .step-card h3 { margin: 15px 0 6px; color: var(--forest); font-size: 16px; }
+    .benefit-card p, .feature-card p, .step-card p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .screens-section { background: #eef3ef; }
+    .screens-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .screen-card {
+      grid-column: span 2;
+      overflow: hidden;
+      border: 1px solid #dce6dd;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 10px 26px rgb(22 53 39 / 5%);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .screen-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .screen-card:first-child, .screen-card:nth-child(2) { grid-column: span 3; }
+    .screen-image { overflow: hidden; aspect-ratio: 1.78; background: #e8eee9; }
+    .screen-image img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .4s ease; }
+    .screen-card:hover img { transform: scale(1.025); }
+    .screen-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 17px; }
+    .screen-caption strong { color: var(--forest); font-size: 13px; }
+    .screen-caption span { color: var(--muted); font-size: 10px; }
+    .screen-arrow { color: var(--green) !important; font-size: 17px !important; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .feature-card { display: flex; gap: 15px; padding: 21px; transition: border-color .2s ease, transform .2s ease; }
+    .feature-card:hover { transform: translateY(-3px); border-color: #b9d1bd; }
+    .feature-card .icon-box { flex: 0 0 48px; }
+    .feature-card h3 { margin: 1px 0 5px; }
+    .feature-card ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .feature-card li { color: #67766c; font-size: 11px; }
+    .feature-card li::before { margin-left: 6px; color: #55986a; content: "•"; }
+
+    .sports-section { background: var(--white); }
+    .sports-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .sport-card {
+      display: flex;
+      min-height: 118px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fbfcfa;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .sport-card:hover { border-color: #b7d1bb; background: #f2f8f1; }
+    .sport-card span { font-size: 25px; }
+    .sport-card b { color: var(--forest); font-size: 12px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: steps; }
+    .step-card { position: relative; min-height: 174px; padding: 54px 20px 20px; }
+    .step-card::before {
+      position: absolute;
+      top: 15px;
+      right: 19px;
+      color: #6ea17a;
+      content: "۰" counter(steps);
+      counter-increment: steps;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .step-card h3 { margin-top: 5px; }
+
+    .cta-wrap { padding-top: 0; }
+    .cta {
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 22px;
+      background: linear-gradient(115deg, var(--forest-deep), #1d5b3e);
+      color: var(--white);
+    }
+    .cta::after { position: absolute; top: -125px; left: 21%; width: 290px; height: 290px; border: 1px solid rgb(215 237 155 / 17%); border-radius: 50%; box-shadow: 0 0 0 35px rgb(215 237 155 / 5%); content: ""; }
+    .cta-copy, .cta .btn { position: relative; z-index: 1; }
+    .cta h2 { margin: 0 0 5px; color: var(--white); font-size: clamp(22px, 3vw, 29px); }
+    .cta p { margin: 0; color: #c8d9ce; font-size: 12px; }
+
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 17px; }
+    .contact-info { padding: 28px; border-radius: 18px; background: var(--forest); color: var(--white); }
+    .contact-info h3 { margin: 0 0 7px; font-size: 20px; }
+    .contact-info > p { margin: 0 0 22px; color: #c8d9ce; font-size: 12px; }
+    .contact-detail { margin-top: 16px; color: #e2ece4; font-size: 12px; }
+    .contact-detail b { display: block; margin-bottom: 2px; color: var(--lime); font-size: 11px; }
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+    .field label { display: block; margin-bottom: 5px; color: #46594d; font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #dce5dd;
+      border-radius: 10px;
+      background: #fbfcfb;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #9aa79d; }
+    .field-full, .form-note, .contact-form button { grid-column: 1 / -1; }
+    .form-note { margin: 0; color: var(--muted); font-size: 10px; }
+
+    footer { padding: 25px 0; background: #09241c; color: #c8d8ce; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    footer .brand-name { color: var(--white); font-size: 15px; }
+    footer .brand-mark { width: 40px; height: 40px; border-color: #426451; background: #1b4533; color: var(--lime); }
+    footer .brand-name small { color: #a3b8a9; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a, .copyright { color: #a9bdb0; font-size: 10px; }
+    .copyright { margin: 0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 11px; }
+      .hero-grid { gap: 35px; }
+      .sports-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { min-height: 68px; gap: 12px; }
+      .brand-mark { width: 40px; height: 40px; }
+      .brand-name { font-size: 15px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% - 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--white);
+        box-shadow: 0 14px 22px rgb(22 53 39 / 7%);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 10px 4px; font-size: 13px; }
+      .nav-actions .btn { min-height: 40px; padding: 8px 12px; font-size: 11px; }
+      .hero { padding: 56px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-copy { max-width: 580px; }
+      .hero-visual { width: min(100%, 600px); margin-inline: auto; }
+      .dashboard-frame { transform: none; }
+      .floating-stat { right: 10px; bottom: 12px; }
+      .benefits { grid-template-columns: 1fr; }
+      .benefit-card { min-height: unset; }
+      .screens-grid { grid-template-columns: repeat(2, 1fr); }
+      .screen-card, .screen-card:first-child, .screen-card:nth-child(2) { grid-column: span 1; }
+      .screen-card:first-child { grid-column: span 2; }
+      .features-grid { grid-template-columns: 1fr; }
+      .sports-grid { grid-template-columns: repeat(3, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav-actions .btn { display: none; }
+      h1 { font-size: 36px; }
+      .hero-actions { align-items: stretch; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-proof { gap: 8px 15px; }
+      .floating-stat { right: 8px; bottom: 8px; padding: 9px 11px; }
+      .floating-icon { width: 32px; height: 32px; }
+      .floating-stat b { font-size: 13px; }
+      .trust-inner { justify-content: flex-start; gap: 12px 22px; }
+      .trust-item { font-size: 10px; }
+      .screen-caption { align-items: flex-start; padding: 11px; }
+      .screen-caption strong { font-size: 11px; }
+      .screen-caption span { font-size: 9px; }
+      .feature-card { padding: 17px; }
+      .feature-card ul { grid-template-columns: 1fr; }
+      .sports-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: unset; }
+      .cta { align-items: stretch; flex-direction: column; }
+      .contact-form { grid-template-columns: 1fr; padding: 18px; }
+      .field-full, .form-note, .contact-form button { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Sports، صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span class="brand-name">Sports<small>SPORTS · MANAGEMENT</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="ناوبری اصلی">
+        <a href="#home">صفحه اصلی</a>
+        <a href="#features">امکانات سامانه</a>
+        <a href="#screens">محیط سامانه</a>
+        <a href="#sports">مجموعه‌های ورزشی</a>
+        <a href="#contact">تماس با ما</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#contact">درخواست مشاوره <span aria-hidden="true">←</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">مدیریت هوشمند، تجربه ورزشی بهتر</div>
+          <h1>همه‌چیز برای مدیریت یک مجموعه ورزشی</h1>
+          <p>از رزرو زمین و برنامه‌ریزی سانس‌ها تا مدیریت کافه و گزارش‌های مالی؛ Sports بخش‌های مختلف مجموعه‌تان را در یک پنل ساده و یکپارچه کنار هم می‌آورد.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href="#contact">درخواست دموی سامانه <span aria-hidden="true">←</span></a>
+            <a class="btn btn-light" href="#screens">دیدن محیط سامانه</a>
+          </div>
+          <div class="hero-proof">
+            <span>مناسب مجموعه‌های چندرشته‌ای</span>
+            <span>دسترسی آنلاین و یکپارچه</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="dashboard-frame">
+            <img src="assets/dashboard.png" alt="نمای داشبورد مدیریتی Sports با آمار رزروها و وضعیت زمین‌ها">
+          </div>
+          <div class="floating-stat">
+            <span class="floating-icon" aria-hidden="true">▦</span>
+            <span><b>یک پنل، تمام مجموعه</b><small>رزرو، زمین‌ها، کافه و گزارش‌ها</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-row" aria-label="ویژگی‌های سامانه">
+      <div class="wrap trust-inner">
+        <div class="trust-item"><span class="trust-dot"></span><b>۳۶۰°</b> دید یکپارچه بر عملکرد</div>
+        <div class="trust-item"><span class="trust-dot"></span>مدیریت رزرو و سانس</div>
+        <div class="trust-item"><span class="trust-dot"></span>مدیریت کافه و فروش</div>
+        <div class="trust-item"><span class="trust-dot"></span>گزارش‌های روشن و دقیق</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">مدیریت بدون پراکندگی</div>
+          <h2>از کارهای روزمره تا تصمیم‌های مهم، همه در یک نگاه</h2>
+          <p>اطلاعات و عملیات مجموعه را به یک جریان منظم تبدیل کنید و با تصویر واضح‌تری از ظرفیت، خدمات و فروش تصمیم بگیرید.</p>
+        </div>
+        <div class="benefits">
+          <article class="benefit-card">
+            <div class="icon-box" aria-hidden="true">◷</div>
+            <h3>رزرو و زمان‌بندی ساده</h3>
+            <p>زمین‌ها، سانس‌ها و وضعیت رزروها را از یک پنل مدیریت کنید و تجربه رزرو روشنی برای مشتری بسازید.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="icon-box" aria-hidden="true">⌂</div>
+            <h3>عملیات هماهنگ مجموعه</h3>
+            <p>رزرو، فروش کافه و کارهای روزانه را در بستری یکپارچه کنار هم داشته باشید.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="icon-box" aria-hidden="true">▥</div>
+            <h3>گزارش برای تصمیم بهتر</h3>
+            <p>نگاهی سریع به عملکرد زمین‌ها، ظرفیت استفاده‌شده، فروش و وضعیت درآمد مجموعه.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens-section" id="screens">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">یک نگاه به Sports</div>
+          <h2>محیط واقعی سامانه، برای کارهای واقعی</h2>
+          <p>از داشبورد مدیریتی تا رزرو زمین و منوی کافه؛ ابزارهای موردنیاز مجموعه همیشه در دسترس‌اند.</p>
+        </div>
+        <div class="screens-grid">
+          <article class="screen-card">
+            <div class="screen-image"><img src="assets/dashboard.png" alt="داشبورد مدیریت مجموعه و خلاصه رزروهای امروز" loading="lazy"></div>
+            <div class="screen-caption"><strong>داشبورد مدیریت مجموعه</strong><span>وضعیت روزانه، رزروها و زمین‌ها</span></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-image"><img src="assets/bookings.png" alt="صفحه مدیریت و پیگیری نوبت‌های ورزشی" loading="lazy"></div>
+            <div class="screen-caption"><strong>مدیریت نوبت‌ها</strong><span>پیگیری رزروها و وضعیت پرداخت</span></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-image"><img src="assets/venues.png" alt="برنامه‌ریزی و مدیریت زمین‌های ورزشی" loading="lazy"></div>
+            <div class="screen-caption"><strong>مدیریت زمین‌ها</strong><span>تنظیم سانس‌ها و ظرفیت</span></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-image"><img src="assets/cafe-report.png" alt="گزارش فروش و مدیریت کافه مجموعه" loading="lazy"></div>
+            <div class="screen-caption"><strong>گزارش‌های کافه</strong><span>فروش روزانه و سفارش‌های آنلاین</span></div>
+          </article>
+          <article class="screen-card">
+            <div class="screen-image"><img src="assets/cafe-menu.png" alt="منوی آنلاین کافه برای انتخاب و ثبت سفارش" loading="lazy"></div>
+            <div class="screen-caption"><strong>منوی آنلاین کافه</strong><span>سفارش آسان برای مشتریان</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">امکانات سامانه</div>
+          <h2>ابزارهای ضروری، متناسب با نیاز مجموعه شما</h2>
+          <p>ماژول‌ها را متناسب با ساختار مجموعه انتخاب کنید و هر زمان که نیاز بود گسترش دهید.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">▦</div><div><h3>رزرو آنلاین و مدیریت زمین</h3><p>مدیریت چرخه کامل رزرو از انتخاب زمین تا ثبت نهایی.</p><ul><li>تعریف زمین و سانس</li><li>تنظیم تعرفه و تخفیف</li><li>مشاهده سوابق رزرو</li><li>پیگیری وضعیت پرداخت</li></ul></div></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">◈</div><div><h3>پرداخت و گزارش مالی</h3><p>ثبت وضعیت پرداخت‌ها و دسترسی به گزارش‌های مدیریتی.</p><ul><li>پیگیری تراکنش‌ها</li><li>گزارش درآمد زمین‌ها</li><li>تحلیل ساعات پرتردد</li><li>گزارش فروش و خدمات</li></ul></div></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">☕</div><div><h3>مدیریت کافه و سفارش‌ها</h3><p>مدیریت سفارش‌های آنلاین و فروش کافه در کنار سایر خدمات.</p><ul><li>منوی دیجیتال</li><li>ثبت سفارش و فاکتور</li><li>مدیریت کالا و موجودی</li><li>گزارش فروش روزانه</li></ul></div></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">♧</div><div><h3>مدیریت مشتریان و اعضا</h3><p>سامان‌دهی پرونده اعضا و شناخت بهتر مشتریان مجموعه.</p><ul><li>سوابق و اطلاعات مشتری</li><li>مدیریت اشتراک‌ها</li><li>ثبت کلاس و مربی</li><li>گروه‌بندی مشتریان</li></ul></div></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">⚙</div><div><h3>نگهداری تجهیزات و اموال</h3><p>ثبت تجهیزات و پیگیری درخواست‌های تعمیر و نگهداری.</p><ul><li>پروفایل اختصاصی زمین</li><li>ثبت تجهیزات مجموعه</li><li>گزارش خرابی</li><li>سوابق تعمیرات</li></ul></div></article>
+          <article class="feature-card"><div class="icon-box" aria-hidden="true">＋</div><div><h3>قابلیت توسعه و سفارشی‌سازی</h3><p>سامانه را متناسب با فرآیندهای اختصاصی خود گسترش دهید.</p><ul><li>افزودن ماژول‌های جدید</li><li>توسعه گردش‌کارها</li><li>اتصال به سرویس‌های دیگر</li><li>راه‌اندازی مرحله‌ای</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sports-section" id="sports">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">ساخته‌شده برای مجموعه‌های ورزشی</div>
+          <h2>برای هر زمین، سالن و خدمت جانبی</h2>
+          <p>ساختار منعطف Sports برای مجموعه‌های چندرشته‌ای و خدمات متنوع طراحی شده است.</p>
+        </div>
+        <div class="sports-grid">
+          <div class="sport-card"><span aria-hidden="true">🎾</span><b>تنیس</b></div>
+          <div class="sport-card"><span aria-hidden="true">🏓</span><b>پدل</b></div>
+          <div class="sport-card"><span aria-hidden="true">🥎</span><b>پیکل‌بال</b></div>
+          <div class="sport-card"><span aria-hidden="true">◉</span><b>اسکواش</b></div>
+          <div class="sport-card"><span aria-hidden="true">🏋</span><b>باشگاه ورزشی</b></div>
+          <div class="sport-card"><span aria-hidden="true">☕</span><b>کافه</b></div>
+          <div class="sport-card"><span aria-hidden="true">⚽</span><b>زمین فوتبال</b></div>
+          <div class="sport-card"><span aria-hidden="true">＋</span><b>کلاس آموزشی</b></div>
+          <div class="sport-card"><span aria-hidden="true">▦</span><b>سایر رشته‌ها</b></div>
+          <div class="sport-card"><span aria-hidden="true">⌂</span><b>خدمات جانبی</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">شروع همکاری</div>
+          <h2>قدم‌به‌قدم، از شناخت تا راه‌اندازی</h2>
+          <p>مسیر راه‌اندازی براساس امکانات، اولویت‌ها و فرآیندهای فعلی مجموعه شما تنظیم می‌شود.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><h3>شناخت مجموعه</h3><p>بررسی امکانات، فرآیندهای فعلی، تعداد زمین‌ها و نیازهای مدیریتی.</p></article>
+          <article class="step-card"><h3>طراحی راهکار</h3><p>انتخاب ماژول‌های موردنیاز و مشخص‌کردن اولویت‌های اجرایی.</p></article>
+          <article class="step-card"><h3>راه‌اندازی سامانه</h3><p>پیکربندی، آماده‌سازی سرویس‌ها و آموزش کاربران مجموعه.</p></article>
+          <article class="step-card"><h3>پشتیبانی و توسعه</h3><p>همراهی در بهره‌برداری و افزودن قابلیت‌ها متناسب با رشد شما.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-copy"><h2>مدیریت مجموعه‌تان را ساده‌تر کنید</h2><p>برای دیدن دموی سامانه و بررسی نیازهای مجموعه با ما در ارتباط باشید.</p></div>
+          <a class="btn btn-lime" href="#contact">درخواست جلسه معرفی <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">تماس با ما</div>
+          <h2>برای معرفی سامانه و بررسی نیاز مجموعه‌تان</h2>
+          <p>اطلاعات تماس خود را ثبت کنید تا برای هماهنگی جلسه با شما ارتباط بگیریم.</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-info">
+            <h3>در ارتباط باشیم</h3>
+            <p>برای دریافت مشاوره، مشاهده دموی سامانه یا بررسی امکان راه‌اندازی با ما تماس بگیرید.</p>
+            <div class="contact-detail"><b>تلفن تماس</b>۰۱۷-XXXXXXX</div>
+            <div class="contact-detail"><b>پست الکترونیکی</b>info@example.com</div>
+            <div class="contact-detail"><b>نشانی</b>نشانی دفتر یا شرکت در این قسمت درج شود.</div>
+            <div class="contact-detail"><b>ساعات پاسخ‌گویی</b>شنبه تا پنجشنبه، ساعت اداری</div>
+          </aside>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('این فرم در نسخه نمایشی است. برای دریافت واقعی درخواست‌ها باید به سرویس یا ایمیل شما متصل شود.');">
+            <div class="field"><label for="name">نام و نام خانوادگی</label><input id="name" name="name" autocomplete="name" required placeholder="نام شما"></div>
+            <div class="field"><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="۰۹۱۲..."></div>
+            <div class="field"><label for="venue">نام مجموعه</label><input id="venue" name="venue" placeholder="نام مجموعه ورزشی"></div>
+            <div class="field"><label for="type">نوع مجموعه</label><select id="type" name="type"><option value="">انتخاب کنید</option><option>مجموعه چندرشته‌ای</option><option>مجموعه تنیس و پدل</option><option>باشگاه ورزشی</option><option>سایر</option></select></div>
+            <div class="field field-full"><label for="message">توضیحات و نیازهای شما</label><textarea id="message" name="message" placeholder="کمی درباره مجموعه و امکانات موردنیازتان بنویسید..."></textarea></div>
+            <button class="btn btn-primary" type="submit">ارسال درخواست <span aria-hidden="true">←</span></button>
+            <p class="form-note">فرم در این پیش‌نمایش نمایشی است و برای دریافت درخواست‌ها باید به سرویس یا ایمیل شما متصل شود.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span class="brand-name">Sports<small>راهکاری یکپارچه برای بهره‌برداری بهتر</small></span>
+      </a>
+      <nav class="footer-links" aria-label="پیوندهای پایین صفحه">
+        <a href="#home">صفحه اصلی</a><a href="#features">امکانات</a><a href="#screens">محیط سامانه</a><a href="#contact">تماس با ما</a>
+      </nav>
+      <p class="copyright">© تمامی حقوق این سامانه محفوظ است.</p>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "باز کردن منو" : "بستن منو");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "باز کردن منو");
+        navigation.classList.remove("is-open");
+      });
+    });
+  </script>
+</body>
+</html>

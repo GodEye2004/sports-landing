@@ -1,0 +1,9 @@
+.DS_Store
+
+# Local environment settings and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
