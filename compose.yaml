@@ -2,5 +2,5 @@ services:
   sports:
     build: .
     ports:
-      - "${PORT:-8080}:80"
+      - "${PORT:-8880}:80"
     restart: unless-stopped
