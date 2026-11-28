@@ -1,360 +1,1380 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a21">
-  <meta name="description" content="دموی تعاملی سامانه Sports برای مدیریت مجموعه‌های ورزشی.">
-  <title>دموی تعاملی | Sports</title>
-  <style>
-    @font-face {
-      font-family: Vazirmatn;
-      src: url("../assets/vazirmatn-regular.ttf") format("truetype");
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: Vazirmatn;
-      src: url("../assets/vazirmatn-bold.ttf") format("truetype");
-      font-weight: 700 900;
-      font-display: swap;
-    }
-    :root {
-      color-scheme: light;
-      --navy: #102a21;
-      --navy-2: #193b30;
-      --green: #238054;
-      --green-soft: #e7f4eb;
-      --lime: #d7ed9b;
-      --ink: #172820;
-      --muted: #78867e;
-      --line: #e4eae5;
-      --bg: #f3f6f3;
-      --white: #fff;
-      --red: #b94a48;
-      --amber: #a5711d;
-      --shadow: 0 8px 26px rgb(23 53 38 / 5%);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.7; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-    .shell { display: grid; min-height: 100vh; grid-template-columns: 258px minmax(0, 1fr); }
-    .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 25px 17px; background: linear-gradient(165deg, var(--navy), #102b22 70%, #173c2c); color: white; }
-    .brand { display: flex; align-items: center; gap: 12px; padding: 3px 8px 25px; border-bottom: 1px solid rgb(255 255 255 / 11%); }
-    .brand-icon { display: block; width: 68px; height: 43px; flex: 0 0 68px; padding: 3px; border: 1px solid #718a72; border-radius: 9px; background: #e8f4eb; object-fit: contain; }
-    .brand strong { display: block; color: white; font-size: 17px; }
-    .brand small { color: #a4b9aa; font-size: 9px; letter-spacing: 1.1px; direction: ltr; display: block; }
-    .side-label { margin: 24px 10px 9px; color: #92a99a; font-size: 10px; font-weight: 700; }
-    .side-nav { display: grid; gap: 5px; }
-    .nav-item { display: flex; width: 100%; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: #bac9bf; text-align: right; transition: .18s ease; }
-    .nav-item:hover { background: rgb(255 255 255 / 7%); color: white; }
-    .nav-item.active { border-color: rgb(215 237 155 / 25%); background: rgb(255 255 255 / 10%); color: white; }
-    .nav-icon { display: grid; width: 25px; height: 25px; place-items: center; color: #c0d0c4; font-size: 17px; }
-    .nav-item.active .nav-icon { color: var(--lime); }
-    .nav-item span:last-child { font-size: 12px; font-weight: 700; }
-    .sidebar-bottom { margin-top: auto; padding-top: 16px; }
-    .demo-note { padding: 12px; border: 1px solid rgb(215 237 155 / 18%); border-radius: 12px; background: rgb(255 255 255 / 6%); color: #c2d0c6; font-size: 10px; }
-    .demo-note strong { display: block; margin-bottom: 3px; color: var(--lime); }
-    .customer-demo-link { display: block; margin-top: 10px; padding: 10px 11px; border: 1px solid rgb(215 237 155 / 28%); border-radius: 10px; background: rgb(215 237 155 / 9%); color: #e2f0c4; font-size: 10px; font-weight: 700; }
-    .back-link { display: block; margin: 14px 8px 0; color: #b5c7bb; font-size: 11px; }
-    .main { min-width: 0; }
-    .topbar { position: sticky; z-index: 4; top: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(18px, 3vw, 40px); border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px); }
-    .mobile-brand { display: none; align-items: center; gap: 8px; color: var(--navy); font-weight: 800; }
-    .mobile-brand .brand-icon { width: 48px; height: 32px; flex-basis: 48px; }
-    .global-search { display: flex; width: min(390px, 45vw); align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 11px; background: #fafcfb; color: var(--muted); }
-    .global-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
-    .global-search:focus-within { border-color: #9dc5a6; box-shadow: 0 0 0 3px rgb(78 151 94 / 10%); }
-    .top-user { display: flex; align-items: center; gap: 9px; }
-    .avatar { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800; }
-    .user-name { font-size: 11px; font-weight: 700; }
-    .user-role { display: block; color: var(--muted); font-size: 9px; font-weight: 400; }
-    .content { width: min(1440px, 100%); margin-inline: auto; padding: 29px clamp(16px, 3vw, 39px) 48px; }
-    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
-    .eyebrow { color: var(--green); font-size: 10px; font-weight: 800; }
-    h1 { margin: 2px 0 1px; color: var(--navy); font-size: clamp(23px, 3vw, 30px); line-height: 1.45; }
-    .page-subtitle { margin: 0; color: var(--muted); font-size: 11px; }
-    .heading-actions { display: flex; align-items: center; gap: 9px; }
-    .date-chip, .button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: #46564b; font-size: 10px; font-weight: 700; }
-    .button:hover { border-color: #b9d1bd; background: #f7fbf7; }
-    .button.primary { border-color: var(--navy); background: var(--navy); color: white; }
-    .button.primary:hover { background: #1b4935; }
-    .button.soft { border-color: #cce3d0; background: var(--green-soft); color: #236942; }
-    .button.danger { border-color: #f0d9d7; background: #fff8f7; color: var(--red); }
-    .mobile-menu { display: none; width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--navy); font-size: 18px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
-    .stat-card { display: flex; min-height: 107px; align-items: center; gap: 13px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); box-shadow: var(--shadow); }
-    .stat-icon { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border-radius: 13px; background: var(--green-soft); color: var(--green); font-size: 20px; }
-    .stat-card:nth-child(2) .stat-icon { background: #edf0fb; color: #5a65a7; }
-    .stat-card:nth-child(3) .stat-icon { background: #fbf2df; color: var(--amber); }
-    .stat-card:nth-child(4) .stat-icon { background: #f8eaea; color: var(--red); }
-    .stat-label { color: var(--muted); font-size: 10px; }
-    .stat-value { display: block; margin-top: 1px; color: var(--navy); font-size: 22px; font-weight: 800; line-height: 1.4; }
-    .stat-foot { color: #8c9990; font-size: 9px; }
-    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .75fr); gap: 15px; margin-top: 15px; }
-    .panel { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); box-shadow: var(--shadow); }
-    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .panel-header h2 { margin: 0; color: var(--navy); font-size: 14px; }
-    .panel-header p { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
-    .text-link { border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 800; }
-    .chart { display: flex; height: 190px; align-items: flex-end; justify-content: space-around; gap: 9px; padding: 13px 10px 0; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 45px, #eef2ef 46px); }
-    .chart-column { display: flex; height: 100%; flex: 1; align-items: flex-end; justify-content: center; gap: 5px; }
-    .bar { width: min(22px, 36%); min-height: 7px; border-radius: 6px 6px 0 0; background: #72a982; }
-    .bar.secondary { background: #d3e5d4; }
-    .chart-labels { display: flex; justify-content: space-around; gap: 4px; padding-top: 7px; color: var(--muted); font-size: 9px; }
-    .legend { display: flex; gap: 14px; margin-top: 11px; color: var(--muted); font-size: 9px; }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .legend i { width: 7px; height: 7px; border-radius: 2px; background: #72a982; }
-    .legend span:nth-child(2) i { background: #d3e5d4; }
-    .venue-list { display: grid; gap: 9px; }
-    .venue-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px; border: 1px solid #edf1ed; border-radius: 11px; background: #fbfcfb; }
-    .venue-name { font-size: 11px; font-weight: 800; }
-    .venue-type { display: block; color: var(--muted); font-size: 9px; }
-    .venue-capacity { color: #58685d; font-size: 9px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; }
-    th { padding: 10px 9px; background: #f6f8f6; color: #718078; font-size: 9px; font-weight: 700; }
-    td { padding: 11px 9px; border-bottom: 1px solid #edf1ed; color: #39483e; font-size: 10px; }
-    tr:last-child td { border-bottom: 0; }
-    .customer { font-weight: 700; }
-    .subtext { display: block; color: #929e95; font-size: 9px; font-weight: 400; }
-    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 20px; background: var(--green-soft); color: #277347; font-size: 9px; font-weight: 700; }
-    .badge.pending { background: #fbf2df; color: var(--amber); }
-    .badge.cancelled { background: #f8eaea; color: var(--red); }
-    .badge.neutral { background: #eef1ef; color: #65746a; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .toolbar-group { display: flex; flex-wrap: wrap; gap: 7px; }
-    .filter-chip { padding: 7px 11px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); color: #69766d; font-size: 9px; }
-    .filter-chip.active { border-color: var(--navy); background: var(--navy); color: white; }
-    .search-input { min-width: min(230px, 100%); padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); font-size: 10px; }
-    .search-input:focus, input:focus, select:focus { border-color: #86b890; outline: 2px solid rgb(96 161 107 / 18%); }
-    .venue-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .venue-tab { padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #5e6e63; font-size: 10px; }
-    .venue-tab.active { border-color: #9bc5a2; background: var(--green-soft); color: #276f42; font-weight: 800; }
-    .schedule { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-    .slot { display: grid; min-height: 92px; align-content: center; justify-items: center; gap: 4px; padding: 9px; border: 1px solid #dce8df; border-radius: 12px; background: #f8fbf8; text-align: center; }
-    .slot.reserved { border-color: #efd9d5; background: #fff8f7; }
-    .slot.open { border-color: #cce3d0; background: #f3faf4; }
-    .slot-time { color: var(--navy); font-size: 11px; font-weight: 800; }
-    .slot-customer { color: var(--muted); font-size: 9px; }
-    .slot-action { padding: 3px 8px; border: 0; border-radius: 7px; background: #e4f2e7; color: #286d42; font-size: 9px; }
-    .slot.reserved .slot-action { background: #f8e8e5; color: var(--red); }
-    .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-    .product { display: flex; min-height: 145px; flex-direction: column; justify-content: space-between; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcfb; }
-    .product-icon { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 11px; background: #eef5eb; font-size: 21px; }
-    .product h3 { margin: 8px 0 0; color: var(--navy); font-size: 11px; }
-    .product small { display: block; color: var(--muted); font-size: 9px; }
-    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 10px; }
-    .price { color: var(--green); font-size: 10px; font-weight: 800; }
-    .add-product { width: 28px; height: 28px; border: 0; border-radius: 8px; background: var(--navy); color: white; font-size: 17px; }
-    .cart-panel { position: sticky; top: 83px; }
-    .cart-line { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #edf1ed; font-size: 10px; }
-    .cart-line button { border: 0; background: none; color: var(--red); font-size: 10px; }
-    .cart-total { display: flex; justify-content: space-between; margin: 15px 0; color: var(--navy); font-size: 12px; font-weight: 800; }
-    .members-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-    .member-card { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: white; }
-    .member-avatar { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 50%; background: #edf5eb; color: #36734a; font-size: 12px; font-weight: 800; }
-    .member-card strong { display: block; font-size: 10px; }
-    .member-card small { color: var(--muted); font-size: 9px; }
-    .report-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
-    .report-total { padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfb; }
-    .report-total span { display: block; color: var(--muted); font-size: 9px; }
-    .report-total strong { color: var(--navy); font-size: 17px; }
-    .empty { padding: 30px 12px; color: var(--muted); text-align: center; font-size: 11px; }
-    .toast { position: fixed; z-index: 9; right: 50%; bottom: 20px; max-width: calc(100vw - 28px); padding: 10px 16px; transform: translate(50%, 20px); border-radius: 11px; background: var(--navy); color: white; opacity: 0; pointer-events: none; font-size: 11px; transition: .2s ease; }
-    .toast.show { transform: translate(50%, 0); opacity: 1; }
-    dialog { width: min(440px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 25px 80px rgb(0 0 0 / 22%); }
-    dialog::backdrop { background: rgb(8 28 20 / 55%); backdrop-filter: blur(3px); }
-    .dialog-body { padding: 21px; }
-    .dialog-body h2 { margin: 0 0 14px; color: var(--navy); font-size: 17px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-field label { display: block; margin-bottom: 5px; color: #59695e; font-size: 10px; font-weight: 700; }
-    .form-field input, .form-field select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    @media (max-width: 1060px) {
-      .shell { grid-template-columns: 220px minmax(0, 1fr); }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
-      .cart-panel { position: static; }
-      .schedule { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 720px) {
-      .shell { display: block; }
-      .sidebar { position: fixed; z-index: 8; top: 0; right: 0; width: 275px; height: 100dvh; transform: translateX(105%); transition: transform .22s ease; box-shadow: -16px 0 44px rgb(0 0 0 / 14%); }
-      .sidebar.open { transform: translateX(0); }
-      .main { min-height: 100vh; }
-      .topbar { min-height: 62px; padding-inline: 14px; }
-      .mobile-brand { display: flex; }
-      .mobile-menu { display: block; }
-      .global-search { width: min(260px, 45vw); }
-      .top-user { display: none; }
-      .content { padding: 22px 14px 38px; }
-      .page-heading { align-items: flex-start; }
-      .heading-actions .date-chip { display: none; }
-      .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 430px) {
-      .stats-grid { gap: 8px; }
-      .stat-card { min-height: 92px; gap: 9px; padding: 11px; }
-      .stat-icon { width: 35px; height: 35px; flex-basis: 35px; font-size: 17px; }
-      .stat-value { font-size: 19px; }
-      .stat-label { font-size: 9px; }
-      .page-heading { flex-direction: column; }
-      .heading-actions { align-self: stretch; }
-      .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .members-grid { grid-template-columns: 1fr; }
-      .report-summary { gap: 6px; }
-      .report-total { padding: 9px; }
-      .report-total strong { font-size: 14px; }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="../index.html" aria-label="بازگشت به سایت Sports">
-        <img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt="">
-        <span><strong>Sports</strong><small>SPORTS · MANAGEMENT</small></span>
-      </a>
-      <div class="side-label">مدیریت مجموعه</div>
-      <nav class="side-nav" id="side-nav" aria-label="بخش‌های سامانه"></nav>
-      <div class="sidebar-bottom">
-        <div class="demo-note"><strong>حالت دموی تعاملی</strong>اطلاعات این محیط نمونه است و با تازه‌سازی صفحه به حالت اولیه برمی‌گردد.</div>
-        <a class="customer-demo-link" href="booking.html">◉　نمای مشتری · رزرو موبایلی ←</a>
-        <a class="back-link" href="../index.html">← بازگشت به سایت اصلی</a>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a21">
+    <meta name="description" content="دموی تعاملی سامانه clubmate برای مدیریت مجموعه‌های ورزشی.">
+    <title>دموی تعاملی | clubmate</title>
+    <style>
+      @font-face {
+        font-family: Vazirmatn;
+        src: url("../assets/vazirmatn-regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Vazirmatn;
+        src: url("../assets/vazirmatn-bold.ttf") format("truetype");
+        font-weight: 700 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light;
+        --navy: #102a21;
+        --navy-2: #193b30;
+        --green: #238054;
+        --green-soft: #e7f4eb;
+        --lime: #d7ed9b;
+        --ink: #172820;
+        --muted: #78867e;
+        --line: #e4eae5;
+        --bg: #f3f6f3;
+        --white: #fff;
+        --red: #b94a48;
+        --amber: #a5711d;
+        --shadow: 0 8px 26px rgb(23 53 38 / 5%);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Vazirmatn, Tahoma, sans-serif;
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .shell {
+        display: grid;
+        min-height: 100vh;
+        grid-template-columns: 258px minmax(0, 1fr);
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100vh;
+        flex-direction: column;
+        padding: 25px 17px;
+        background: linear-gradient(165deg, var(--navy), #102b22 70%, #173c2c);
+        color: white;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 3px 8px 25px;
+        border-bottom: 1px solid rgb(255 255 255 / 11%);
+      }
+      .brand-icon {
+        display: block;
+        width: 68px;
+        height: 43px;
+        flex: 0 0 68px;
+        padding: 3px;
+        border: 1px solid #718a72;
+        border-radius: 9px;
+        background: #e8f4eb;
+        object-fit: contain;
+      }
+      .brand strong {
+        display: block;
+        color: white;
+        font-size: 17px;
+      }
+      .brand small {
+        color: #a4b9aa;
+        font-size: 9px;
+        letter-spacing: 1.1px;
+        direction: ltr;
+        display: block;
+      }
+      .side-label {
+        margin: 24px 10px 9px;
+        color: #92a99a;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .side-nav {
+        display: grid;
+        gap: 5px;
+      }
+      .nav-item {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: #bac9bf;
+        text-align: right;
+        transition: 0.18s ease;
+      }
+      .nav-item:hover {
+        background: rgb(255 255 255 / 7%);
+        color: white;
+      }
+      .nav-item.active {
+        border-color: rgb(215 237 155 / 25%);
+        background: rgb(255 255 255 / 10%);
+        color: white;
+      }
+      .nav-icon {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        color: #c0d0c4;
+        font-size: 17px;
+      }
+      .nav-item.active .nav-icon {
+        color: var(--lime);
+      }
+      .nav-item span:last-child {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 16px;
+      }
+      .demo-note {
+        padding: 12px;
+        border: 1px solid rgb(215 237 155 / 18%);
+        border-radius: 12px;
+        background: rgb(255 255 255 / 6%);
+        color: #c2d0c6;
+        font-size: 10px;
+      }
+      .demo-note strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--lime);
+      }
+      .customer-demo-link {
+        display: block;
+        margin-top: 10px;
+        padding: 10px 11px;
+        border: 1px solid rgb(215 237 155 / 28%);
+        border-radius: 10px;
+        background: rgb(215 237 155 / 9%);
+        color: #e2f0c4;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .back-link {
+        display: block;
+        margin: 14px 8px 0;
+        color: #b5c7bb;
+        font-size: 11px;
+      }
+      .main {
+        min-width: 0;
+      }
+      .topbar {
+        position: sticky;
+        z-index: 4;
+        top: 0;
+        display: flex;
+        min-height: 68px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px clamp(18px, 3vw, 40px);
+        border-bottom: 1px solid var(--line);
+        background: rgb(255 255 255 / 94%);
+        backdrop-filter: blur(12px);
+      }
+      .mobile-brand {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        color: var(--navy);
+        font-weight: 800;
+      }
+      .mobile-brand .brand-icon {
+        width: 48px;
+        height: 32px;
+        flex-basis: 48px;
+      }
+      .global-search {
+        display: flex;
+        width: min(390px, 45vw);
+        align-items: center;
+        gap: 9px;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fafcfb;
+        color: var(--muted);
+      }
+      .global-search input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 11px;
+      }
+      .global-search:focus-within {
+        border-color: #9dc5a6;
+        box-shadow: 0 0 0 3px rgb(78 151 94 / 10%);
+      }
+      .top-user {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .avatar {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .user-name {
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .user-role {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 400;
+      }
+      .content {
+        width: min(1440px, 100%);
+        margin-inline: auto;
+        padding: 29px clamp(16px, 3vw, 39px) 48px;
+      }
+      .page-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 23px;
+      }
+      .eyebrow {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      h1 {
+        margin: 2px 0 1px;
+        color: var(--navy);
+        font-size: clamp(23px, 3vw, 30px);
+        line-height: 1.45;
+      }
+      .page-subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .heading-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .date-chip,
+      .button {
+        display: inline-flex;
+        min-height: 39px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--white);
+        color: #46564b;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .button:hover {
+        border-color: #b9d1bd;
+        background: #f7fbf7;
+      }
+      .button.primary {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: white;
+      }
+      .button.primary:hover {
+        background: #1b4935;
+      }
+      .button.soft {
+        border-color: #cce3d0;
+        background: var(--green-soft);
+        color: #236942;
+      }
+      .button.danger {
+        border-color: #f0d9d7;
+        background: #fff8f7;
+        color: var(--red);
+      }
+      .mobile-menu {
+        display: none;
+        width: 39px;
+        height: 39px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--navy);
+        font-size: 18px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+        margin-bottom: 16px;
+      }
+      .stat-card {
+        display: flex;
+        min-height: 107px;
+        align-items: center;
+        gap: 13px;
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+      .stat-icon {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        flex: 0 0 43px;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 20px;
+      }
+      .stat-card:nth-child(2) .stat-icon {
+        background: #edf0fb;
+        color: #5a65a7;
+      }
+      .stat-card:nth-child(3) .stat-icon {
+        background: #fbf2df;
+        color: var(--amber);
+      }
+      .stat-card:nth-child(4) .stat-icon {
+        background: #f8eaea;
+        color: var(--red);
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .stat-value {
+        display: block;
+        margin-top: 1px;
+        color: var(--navy);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+      .stat-foot {
+        color: #8c9990;
+        font-size: 9px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.75fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .panel {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .panel-header h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 14px;
+      }
+      .panel-header p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .text-link {
+        border: 0;
+        background: transparent;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .chart {
+        display: flex;
+        height: 190px;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 9px;
+        padding: 13px 10px 0;
+        border-bottom: 1px solid var(--line);
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 45px,
+          #eef2ef 46px
+        );
+      }
+      .chart-column {
+        display: flex;
+        height: 100%;
+        flex: 1;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 5px;
+      }
+      .bar {
+        width: min(22px, 36%);
+        min-height: 7px;
+        border-radius: 6px 6px 0 0;
+        background: #72a982;
+      }
+      .bar.secondary {
+        background: #d3e5d4;
+      }
+      .chart-labels {
+        display: flex;
+        justify-content: space-around;
+        gap: 4px;
+        padding-top: 7px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        margin-top: 11px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .legend i {
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: #72a982;
+      }
+      .legend span:nth-child(2) i {
+        background: #d3e5d4;
+      }
+      .venue-list {
+        display: grid;
+        gap: 9px;
+      }
+      .venue-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 11px;
+        border: 1px solid #edf1ed;
+        border-radius: 11px;
+        background: #fbfcfb;
+      }
+      .venue-name {
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .venue-type {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .venue-capacity {
+        color: #58685d;
+        font-size: 9px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th {
+        padding: 10px 9px;
+        background: #f6f8f6;
+        color: #718078;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      td {
+        padding: 11px 9px;
+        border-bottom: 1px solid #edf1ed;
+        color: #39483e;
+        font-size: 10px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .customer {
+        font-weight: 700;
+      }
+      .subtext {
+        display: block;
+        color: #929e95;
+        font-size: 9px;
+        font-weight: 400;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: var(--green-soft);
+        color: #277347;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .badge.pending {
+        background: #fbf2df;
+        color: var(--amber);
+      }
+      .badge.cancelled {
+        background: #f8eaea;
+        color: var(--red);
+      }
+      .badge.neutral {
+        background: #eef1ef;
+        color: #65746a;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .filter-chip {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--white);
+        color: #69766d;
+        font-size: 9px;
+      }
+      .filter-chip.active {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: white;
+      }
+      .search-input {
+        min-width: min(230px, 100%);
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--white);
+        font-size: 10px;
+      }
+      .search-input:focus,
+      input:focus,
+      select:focus {
+        border-color: #86b890;
+        outline: 2px solid rgb(96 161 107 / 18%);
+      }
+      .venue-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .venue-tab {
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        color: #5e6e63;
+        font-size: 10px;
+      }
+      .venue-tab.active {
+        border-color: #9bc5a2;
+        background: var(--green-soft);
+        color: #276f42;
+        font-weight: 800;
+      }
+      .schedule {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .slot {
+        display: grid;
+        min-height: 92px;
+        align-content: center;
+        justify-items: center;
+        gap: 4px;
+        padding: 9px;
+        border: 1px solid #dce8df;
+        border-radius: 12px;
+        background: #f8fbf8;
+        text-align: center;
+      }
+      .slot.reserved {
+        border-color: #efd9d5;
+        background: #fff8f7;
+      }
+      .slot.open {
+        border-color: #cce3d0;
+        background: #f3faf4;
+      }
+      .slot-time {
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .slot-customer {
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .slot-action {
+        padding: 3px 8px;
+        border: 0;
+        border-radius: 7px;
+        background: #e4f2e7;
+        color: #286d42;
+        font-size: 9px;
+      }
+      .slot.reserved .slot-action {
+        background: #f8e8e5;
+        color: var(--red);
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .product {
+        display: flex;
+        min-height: 145px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fbfcfb;
+      }
+      .product-icon {
+        display: grid;
+        width: 39px;
+        height: 39px;
+        place-items: center;
+        border-radius: 11px;
+        background: #eef5eb;
+        font-size: 21px;
+      }
+      .product h3 {
+        margin: 8px 0 0;
+        color: var(--navy);
+        font-size: 11px;
+      }
+      .product small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .product-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        margin-top: 10px;
+      }
+      .price {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .add-product {
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--navy);
+        color: white;
+        font-size: 17px;
+      }
+      .cart-panel {
+        position: sticky;
+        top: 83px;
+      }
+      .cart-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 0;
+        border-bottom: 1px solid #edf1ed;
+        font-size: 10px;
+      }
+      .cart-line button {
+        border: 0;
+        background: none;
+        color: var(--red);
+        font-size: 10px;
+      }
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0;
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .members-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+      }
+      .member-card {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+      }
+      .member-avatar {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: #edf5eb;
+        color: #36734a;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .member-card strong {
+        display: block;
+        font-size: 10px;
+      }
+      .member-card small {
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .report-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .report-total {
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fbfcfb;
+      }
+      .report-total span {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .report-total strong {
+        color: var(--navy);
+        font-size: 17px;
+      }
+      .empty {
+        padding: 30px 12px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 11px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 9;
+        right: 50%;
+        bottom: 20px;
+        max-width: calc(100vw - 28px);
+        padding: 10px 16px;
+        transform: translate(50%, 20px);
+        border-radius: 11px;
+        background: var(--navy);
+        color: white;
+        opacity: 0;
+        pointer-events: none;
+        font-size: 11px;
+        transition: 0.2s ease;
+      }
+      .toast.show {
+        transform: translate(50%, 0);
+        opacity: 1;
+      }
+      dialog {
+        width: min(440px, calc(100% - 28px));
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 25px 80px rgb(0 0 0 / 22%);
+      }
+      dialog::backdrop {
+        background: rgb(8 28 20 / 55%);
+        backdrop-filter: blur(3px);
+      }
+      .dialog-body {
+        padding: 21px;
+      }
+      .dialog-body h2 {
+        margin: 0 0 14px;
+        color: var(--navy);
+        font-size: 17px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .form-field label {
+        display: block;
+        margin-bottom: 5px;
+        color: #59695e;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .form-field input,
+      .form-field select {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: 11px;
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      @media (max-width: 1060px) {
+        .shell {
+          grid-template-columns: 220px minmax(0, 1fr);
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .cart-panel {
+          position: static;
+        }
+        .schedule {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 720px) {
+        .shell {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          z-index: 8;
+          top: 0;
+          right: 0;
+          width: 275px;
+          height: 100dvh;
+          transform: translateX(105%);
+          transition: transform 0.22s ease;
+          box-shadow: -16px 0 44px rgb(0 0 0 / 14%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          min-height: 100vh;
+        }
+        .topbar {
+          min-height: 62px;
+          padding-inline: 14px;
+        }
+        .mobile-brand {
+          display: flex;
+        }
+        .mobile-menu {
+          display: block;
+        }
+        .global-search {
+          width: min(260px, 45vw);
+        }
+        .top-user {
+          display: none;
+        }
+        .content {
+          padding: 22px 14px 38px;
+        }
+        .page-heading {
+          align-items: flex-start;
+        }
+        .heading-actions .date-chip {
+          display: none;
+        }
+        .schedule {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .products-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .members-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 430px) {
+        .stats-grid {
+          gap: 8px;
+        }
+        .stat-card {
+          min-height: 92px;
+          gap: 9px;
+          padding: 11px;
+        }
+        .stat-icon {
+          width: 35px;
+          height: 35px;
+          flex-basis: 35px;
+          font-size: 17px;
+        }
+        .stat-value {
+          font-size: 19px;
+        }
+        .stat-label {
+          font-size: 9px;
+        }
+        .page-heading {
+          flex-direction: column;
+        }
+        .heading-actions {
+          align-self: stretch;
+        }
+        .schedule {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .members-grid {
+          grid-template-columns: 1fr;
+        }
+        .report-summary {
+          gap: 6px;
+        }
+        .report-total {
+          padding: 9px;
+        }
+        .report-total strong {
+          font-size: 14px;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="../index.html" aria-label="بازگشت به سایت clubmate">
+          <img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt="">
+          <span><strong>clubmate</strong><small>clubmate · MANAGEMENT</small></span>
+        </a>
+        <div class="side-label">مدیریت مجموعه</div>
+        <nav class="side-nav" id="side-nav" aria-label="بخش‌های سامانه"></nav>
+        <div class="sidebar-bottom">
+          <div class="demo-note"><strong>حالت دموی تعاملی</strong>اطلاعات این محیط نمونه است و با تازه‌سازی صفحه به حالت اولیه برمی‌گردد.</div>
+          <a class="customer-demo-link" href="booking.html">◉　نمای مشتری · رزرو موبایلی ←</a>
+          <a class="back-link" href="../index.html">← بازگشت به سایت اصلی</a>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+          <a class="mobile-brand" href="../index.html"><img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt=""> clubmate</a>
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="جستجو در بخش جاری..." aria-label="جستجو در بخش جاری"></label>
+          <div class="top-user"><span class="avatar">م‌م</span><span class="user-name">مدیر مجموعه<span class="user-role">حساب نمایشی</span></span></div>
+        </header>
+        <main class="content" id="app" tabindex="-1"></main>
       </div>
-    </aside>
-    <div class="main">
-      <header class="topbar">
-        <button class="mobile-menu" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-        <a class="mobile-brand" href="../index.html"><img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt=""> Sports</a>
-        <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="جستجو در بخش جاری..." aria-label="جستجو در بخش جاری"></label>
-        <div class="top-user"><span class="avatar">م‌م</span><span class="user-name">مدیر مجموعه<span class="user-role">حساب نمایشی</span></span></div>
-      </header>
-      <main class="content" id="app" tabindex="-1"></main>
     </div>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="action-dialog"></dialog>
-  <script>
-    const navigationItems = [
-      { id: "dashboard", label: "داشبورد", icon: "▦" },
-      { id: "bookings", label: "مدیریت نوبت‌ها", icon: "▣" },
-      { id: "venues", label: "مدیریت زمین‌ها", icon: "▤" },
-      { id: "cafe", label: "مدیریت کافه", icon: "☕" },
-      { id: "members", label: "مشتریان و اعضا", icon: "♙" },
-      { id: "maintenance", label: "تجهیزات و تعمیرات", icon: "⚙" },
-      { id: "reports", label: "گزارش‌های مالی", icon: "◷" },
-    ];
-    const bookings = [
-      { id: "۱۲۸", name: "سارا محمدی", phone: "۰۹۱۲•••۴۲۱", venue: "پدل A", time: "۰۹:۰۰ تا ۱۰:۰۰", status: "confirmed", amount: "۱٬۲۰۰٬۰۰۰" },
-      { id: "۱۲۷", name: "علی رضایی", phone: "۰۹۱۱•••۸۵۰", venue: "تنیس A", time: "۱۰:۰۰ تا ۱۱:۰۰", status: "pending", amount: "۹۰۰٬۰۰۰" },
-      { id: "۱۲۶", name: "نگار احمدی", phone: "۰۹۳۵•••۲۲۱", venue: "اسکواش B", time: "۱۱:۰۰ تا ۱۲:۰۰", status: "confirmed", amount: "۷۵۰٬۰۰۰" },
-      { id: "۱۲۵", name: "امیر کاظمی", phone: "۰۹۱۲•••۹۰۱", venue: "پدل B", time: "۱۲:۰۰ تا ۱۳:۰۰", status: "cancelled", amount: "۱٬۲۰۰٬۰۰۰" },
-      { id: "۱۲۴", name: "مریم کریمی", phone: "۰۹۳۰•••۷۷۳", venue: "پیکل‌بال", time: "۱۳:۰۰ تا ۱۴:۰۰", status: "confirmed", amount: "۶۵۰٬۰۰۰" },
-    ];
-    const venues = [
-      { id: "padel", name: "پدل", courts: ["زمین A", "زمین B"], sport: "پدل", color: "سبز" },
-      { id: "tennis", name: "تنیس", courts: ["زمین A", "زمین B"], sport: "تنیس", color: "آبی" },
-      { id: "squash", name: "اسکواش", courts: ["زمین A", "زمین B", "زمین C"], sport: "اسکواش", color: "بنفش" },
-      { id: "pickleball", name: "پیکل‌بال", courts: ["زمین A"], sport: "پیکل‌بال", color: "نارنجی" },
-    ];
-    const slots = [
-      { time: "۰۸:۰۰", customer: "رزرو آزاد", state: "open" },
-      { time: "۰۹:۰۰", customer: "مریم کریمی", state: "reserved" },
-      { time: "۱۰:۰۰", customer: "رزرو آزاد", state: "open" },
-      { time: "۱۱:۰۰", customer: "علی رضایی", state: "reserved" },
-      { time: "۱۲:۰۰", customer: "رزرو آزاد", state: "open" },
-      { time: "۱۳:۰۰", customer: "رزرو آزاد", state: "open" },
-      { time: "۱۴:۰۰", customer: "نگار احمدی", state: "reserved" },
-      { time: "۱۵:۰۰", customer: "رزرو آزاد", state: "open" },
-    ];
-    const products = [
-      { id: "espresso", name: "اسپرسو", category: "نوشیدنی گرم", price: 85000, displayPrice: "۸۵٬۰۰۰", icon: "☕" },
-      { id: "latte", name: "لاته", category: "نوشیدنی گرم", price: 125000, displayPrice: "۱۲۵٬۰۰۰", icon: "🥛" },
-      { id: "tea", name: "چای ماسالا", category: "نوشیدنی گرم", price: 110000, displayPrice: "۱۱۰٬۰۰۰", icon: "🫖" },
-      { id: "smoothie", name: "اسموتی توت‌فرنگی", category: "نوشیدنی سرد", price: 145000, displayPrice: "۱۴۵٬۰۰۰", icon: "🍓" },
-      { id: "water", name: "آب معدنی", category: "نوشیدنی سرد", price: 25000, displayPrice: "۲۵٬۰۰۰", icon: "💧" },
-      { id: "energy", name: "نوشیدنی انرژی‌زا", category: "نوشیدنی سرد", price: 95000, displayPrice: "۹۵٬۰۰۰", icon: "🥤" },
-      { id: "cake", name: "کیک روز", category: "خوراکی", price: 95000, displayPrice: "۹۵٬۰۰۰", icon: "🍰" },
-      { id: "sandwich", name: "ساندویچ مرغ", category: "خوراکی", price: 220000, displayPrice: "۲۲۰٬۰۰۰", icon: "🥪" },
-      { id: "protein", name: "بار پروتئین", category: "خوراکی", price: 130000, displayPrice: "۱۳۰٬۰۰۰", icon: "🍫" },
-    ];
-    const members = [
-      { name: "سارا محمدی", phone: "۰۹۱۲•••۴۲۱", plan: "عضویت طلایی", visits: "۱۸ مراجعه", initials: "سم" },
-      { name: "علی رضایی", phone: "۰۹۱۱•••۸۵۰", plan: "عضویت ماهانه", visits: "۱۲ مراجعه", initials: "عر" },
-      { name: "نگار احمدی", phone: "۰۹۳۵•••۲۲۱", plan: "عضویت نقره‌ای", visits: "۹ مراجعه", initials: "ن‌ا" },
-      { name: "مریم کریمی", phone: "۰۹۳۰•••۷۷۳", plan: "عضویت طلایی", visits: "۲۳ مراجعه", initials: "م‌ک" },
-      { name: "امیر کاظمی", phone: "۰۹۱۲•••۹۰۱", plan: "عضویت ماهانه", visits: "۶ مراجعه", initials: "ا‌ک" },
-      { name: "رضا صادقی", phone: "۰۹۱۷•••۱۴۰", plan: "عضویت نقره‌ای", visits: "۱۵ مراجعه", initials: "ر‌ص" },
-    ];
-    const maintenanceItems = [
-      { id: 1, title: "تعویض چراغ زمین پدل A", place: "زمین پدل A", date: "امروز، ۰۹:۱۵", status: "pending" },
-      { id: 2, title: "بررسی تور زمین تنیس B", place: "زمین تنیس B", date: "امروز، ۰۸:۳۰", status: "in-progress" },
-      { id: 3, title: "سرویس دستگاه تهویه", place: "سالن اسکواش", date: "دیروز، ۱۷:۲۰", status: "done" },
-    ];
-    const state = { page: "dashboard", bookingFilter: "all", selectedVenue: "padel", search: "", cart: {}, toastTimer: null };
-    const app = document.querySelector("#app");
-    const sideNav = document.querySelector("#side-nav");
-    const dialog = document.querySelector("#action-dialog");
-    const toast = document.querySelector("#toast");
-    const formatNumber = (value) => new Intl.NumberFormat("fa-IR").format(value);
-    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    })[character]);
-    const statusLabel = { confirmed: "تأیید شده", pending: "در انتظار تأیید", cancelled: "لغو شده" };
-    const statusClass = { confirmed: "", pending: "pending", cancelled: "cancelled" };
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="action-dialog"></dialog>
+    <script>
+      const navigationItems = [
+        { id: "dashboard", label: "داشبورد", icon: "▦" },
+        { id: "bookings", label: "مدیریت نوبت‌ها", icon: "▣" },
+        { id: "venues", label: "مدیریت زمین‌ها", icon: "▤" },
+        { id: "cafe", label: "مدیریت کافه", icon: "☕" },
+        { id: "members", label: "مشتریان و اعضا", icon: "♙" },
+        { id: "maintenance", label: "تجهیزات و تعمیرات", icon: "⚙" },
+        { id: "reports", label: "گزارش‌های مالی", icon: "◷" },
+      ];
+      const bookings = [
+        {
+          id: "۱۲۸",
+          name: "سارا محمدی",
+          phone: "۰۹۱۲•••۴۲۱",
+          venue: "پدل A",
+          time: "۰۹:۰۰ تا ۱۰:۰۰",
+          status: "confirmed",
+          amount: "۱٬۲۰۰٬۰۰۰",
+        },
+        {
+          id: "۱۲۷",
+          name: "علی رضایی",
+          phone: "۰۹۱۱•••۸۵۰",
+          venue: "تنیس A",
+          time: "۱۰:۰۰ تا ۱۱:۰۰",
+          status: "pending",
+          amount: "۹۰۰٬۰۰۰",
+        },
+        {
+          id: "۱۲۶",
+          name: "نگار احمدی",
+          phone: "۰۹۳۵•••۲۲۱",
+          venue: "اسکواش B",
+          time: "۱۱:۰۰ تا ۱۲:۰۰",
+          status: "confirmed",
+          amount: "۷۵۰٬۰۰۰",
+        },
+        {
+          id: "۱۲۵",
+          name: "امیر کاظمی",
+          phone: "۰۹۱۲•••۹۰۱",
+          venue: "پدل B",
+          time: "۱۲:۰۰ تا ۱۳:۰۰",
+          status: "cancelled",
+          amount: "۱٬۲۰۰٬۰۰۰",
+        },
+        {
+          id: "۱۲۴",
+          name: "مریم کریمی",
+          phone: "۰۹۳۰•••۷۷۳",
+          venue: "پیکل‌بال",
+          time: "۱۳:۰۰ تا ۱۴:۰۰",
+          status: "confirmed",
+          amount: "۶۵۰٬۰۰۰",
+        },
+      ];
+      const venues = [
+        {
+          id: "padel",
+          name: "پدل",
+          courts: ["زمین A", "زمین B"],
+          sport: "پدل",
+          color: "سبز",
+        },
+        {
+          id: "tennis",
+          name: "تنیس",
+          courts: ["زمین A", "زمین B"],
+          sport: "تنیس",
+          color: "آبی",
+        },
+        {
+          id: "squash",
+          name: "اسکواش",
+          courts: ["زمین A", "زمین B", "زمین C"],
+          sport: "اسکواش",
+          color: "بنفش",
+        },
+        {
+          id: "pickleball",
+          name: "پیکل‌بال",
+          courts: ["زمین A"],
+          sport: "پیکل‌بال",
+          color: "نارنجی",
+        },
+      ];
+      const slots = [
+        { time: "۰۸:۰۰", customer: "رزرو آزاد", state: "open" },
+        { time: "۰۹:۰۰", customer: "مریم کریمی", state: "reserved" },
+        { time: "۱۰:۰۰", customer: "رزرو آزاد", state: "open" },
+        { time: "۱۱:۰۰", customer: "علی رضایی", state: "reserved" },
+        { time: "۱۲:۰۰", customer: "رزرو آزاد", state: "open" },
+        { time: "۱۳:۰۰", customer: "رزرو آزاد", state: "open" },
+        { time: "۱۴:۰۰", customer: "نگار احمدی", state: "reserved" },
+        { time: "۱۵:۰۰", customer: "رزرو آزاد", state: "open" },
+      ];
+      const products = [
+        {
+          id: "espresso",
+          name: "اسپرسو",
+          category: "نوشیدنی گرم",
+          price: 85000,
+          displayPrice: "۸۵٬۰۰۰",
+          icon: "☕",
+        },
+        {
+          id: "latte",
+          name: "لاته",
+          category: "نوشیدنی گرم",
+          price: 125000,
+          displayPrice: "۱۲۵٬۰۰۰",
+          icon: "🥛",
+        },
+        {
+          id: "tea",
+          name: "چای ماسالا",
+          category: "نوشیدنی گرم",
+          price: 110000,
+          displayPrice: "۱۱۰٬۰۰۰",
+          icon: "🫖",
+        },
+        {
+          id: "smoothie",
+          name: "اسموتی توت‌فرنگی",
+          category: "نوشیدنی سرد",
+          price: 145000,
+          displayPrice: "۱۴۵٬۰۰۰",
+          icon: "🍓",
+        },
+        {
+          id: "water",
+          name: "آب معدنی",
+          category: "نوشیدنی سرد",
+          price: 25000,
+          displayPrice: "۲۵٬۰۰۰",
+          icon: "💧",
+        },
+        {
+          id: "energy",
+          name: "نوشیدنی انرژی‌زا",
+          category: "نوشیدنی سرد",
+          price: 95000,
+          displayPrice: "۹۵٬۰۰۰",
+          icon: "🥤",
+        },
+        {
+          id: "cake",
+          name: "کیک روز",
+          category: "خوراکی",
+          price: 95000,
+          displayPrice: "۹۵٬۰۰۰",
+          icon: "🍰",
+        },
+        {
+          id: "sandwich",
+          name: "ساندویچ مرغ",
+          category: "خوراکی",
+          price: 220000,
+          displayPrice: "۲۲۰٬۰۰۰",
+          icon: "🥪",
+        },
+        {
+          id: "protein",
+          name: "بار پروتئین",
+          category: "خوراکی",
+          price: 130000,
+          displayPrice: "۱۳۰٬۰۰۰",
+          icon: "🍫",
+        },
+      ];
+      const members = [
+        {
+          name: "سارا محمدی",
+          phone: "۰۹۱۲•••۴۲۱",
+          plan: "عضویت طلایی",
+          visits: "۱۸ مراجعه",
+          initials: "سم",
+        },
+        {
+          name: "علی رضایی",
+          phone: "۰۹۱۱•••۸۵۰",
+          plan: "عضویت ماهانه",
+          visits: "۱۲ مراجعه",
+          initials: "عر",
+        },
+        {
+          name: "نگار احمدی",
+          phone: "۰۹۳۵•••۲۲۱",
+          plan: "عضویت نقره‌ای",
+          visits: "۹ مراجعه",
+          initials: "ن‌ا",
+        },
+        {
+          name: "مریم کریمی",
+          phone: "۰۹۳۰•••۷۷۳",
+          plan: "عضویت طلایی",
+          visits: "۲۳ مراجعه",
+          initials: "م‌ک",
+        },
+        {
+          name: "امیر کاظمی",
+          phone: "۰۹۱۲•••۹۰۱",
+          plan: "عضویت ماهانه",
+          visits: "۶ مراجعه",
+          initials: "ا‌ک",
+        },
+        {
+          name: "رضا صادقی",
+          phone: "۰۹۱۷•••۱۴۰",
+          plan: "عضویت نقره‌ای",
+          visits: "۱۵ مراجعه",
+          initials: "ر‌ص",
+        },
+      ];
+      const maintenanceItems = [
+        {
+          id: 1,
+          title: "تعویض چراغ زمین پدل A",
+          place: "زمین پدل A",
+          date: "امروز، ۰۹:۱۵",
+          status: "pending",
+        },
+        {
+          id: 2,
+          title: "بررسی تور زمین تنیس B",
+          place: "زمین تنیس B",
+          date: "امروز، ۰۸:۳۰",
+          status: "in-progress",
+        },
+        {
+          id: 3,
+          title: "سرویس دستگاه تهویه",
+          place: "سالن اسکواش",
+          date: "دیروز، ۱۷:۲۰",
+          status: "done",
+        },
+      ];
+      const state = {
+        page: "dashboard",
+        bookingFilter: "all",
+        selectedVenue: "padel",
+        search: "",
+        cart: {},
+        toastTimer: null,
+      };
+      const app = document.querySelector("#app");
+      const sideNav = document.querySelector("#side-nav");
+      const dialog = document.querySelector("#action-dialog");
+      const toast = document.querySelector("#toast");
+      const formatNumber = (value) => new Intl.NumberFormat("fa-IR").format(value);
+      const escapeHtml = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[character],
+        );
+      const statusLabel = {
+        confirmed: "تأیید شده",
+        pending: "در انتظار تأیید",
+        cancelled: "لغو شده",
+      };
+      const statusClass = {
+        confirmed: "",
+        pending: "pending",
+        cancelled: "cancelled",
+      };
 
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
 
-    function renderNavigation() {
-      sideNav.innerHTML = navigationItems.map((item) => `
+      function renderNavigation() {
+        sideNav.innerHTML = navigationItems
+          .map(
+            (item) => `
         <button class="nav-item ${state.page === item.id ? "active" : ""}" type="button" data-page="${item.id}" ${state.page === item.id ? 'aria-current="page"' : ""}>
           <span class="nav-icon" aria-hidden="true">${item.icon}</span><span>${item.label}</span>
-        </button>`).join("");
-    }
+        </button>`,
+          )
+          .join("");
+      }
 
-    function pageHeader(kicker, title, subtitle, action = "") {
-      return `<div class="page-heading"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p class="page-subtitle">${subtitle}</p></div><div class="heading-actions"><span class="date-chip">▣　دوشنبه، ۲ آذر ۱۴۰۵</span>${action}</div></div>`;
-    }
+      function pageHeader(kicker, title, subtitle, action = "") {
+        return `<div class="page-heading"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p class="page-subtitle">${subtitle}</p></div><div class="heading-actions"><span class="date-chip">▣　دوشنبه، ۲ آذر ۱۴۰۵</span>${action}</div></div>`;
+      }
 
-    function statCard(icon, label, value, foot) {
-      return `<article class="stat-card"><span class="stat-icon" aria-hidden="true">${icon}</span><div><span class="stat-label">${label}</span><strong class="stat-value">${value}</strong><span class="stat-foot">${foot}</span></div></article>`;
-    }
+      function statCard(icon, label, value, foot) {
+        return `<article class="stat-card"><span class="stat-icon" aria-hidden="true">${icon}</span><div><span class="stat-label">${label}</span><strong class="stat-value">${value}</strong><span class="stat-foot">${foot}</span></div></article>`;
+      }
 
-    function bookingRows(items) {
-      if (!items.length) return `<tr><td colspan="5"><div class="empty">موردی برای نمایش پیدا نشد.</div></td></tr>`;
-      return items.map((booking) => `
+      function bookingRows(items) {
+        if (!items.length)
+          return `<tr><td colspan="5"><div class="empty">موردی برای نمایش پیدا نشد.</div></td></tr>`;
+        return items
+          .map(
+            (booking) => `
         <tr>
           <td><span class="customer">${escapeHtml(booking.name)}</span><span class="subtext">${escapeHtml(booking.phone)}</span></td>
           <td>${escapeHtml(booking.venue)}</td>
           <td>${escapeHtml(booking.time)}</td>
           <td><span class="badge ${statusClass[booking.status]}">${statusLabel[booking.status]}</span></td>
           <td>${escapeHtml(booking.amount)} <span class="subtext">تومان</span></td>
-        </tr>`).join("");
-    }
+        </tr>`,
+          )
+          .join("");
+      }
 
-    function chartMarkup() {
-      const current = [33, 54, 41, 79, 58, 89, 68, 96, 74, 88, 59, 82];
-      const previous = [22, 38, 31, 57, 48, 69, 51, 72, 61, 70, 46, 63];
-      return `<div class="chart" role="img" aria-label="نمودار مقایسه رزروهای این هفته با هفته گذشته">${current.map((height, index) => `<div class="chart-column"><span class="bar" style="height:${height}%"></span><span class="bar secondary" style="height:${previous[index]}%"></span></div>`).join("")}</div><div class="chart-labels"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span></div><div class="legend"><span><i></i>این هفته</span><span><i></i>هفته گذشته</span></div>`;
-    }
+      function chartMarkup() {
+        const current = [33, 54, 41, 79, 58, 89, 68, 96, 74, 88, 59, 82];
+        const previous = [22, 38, 31, 57, 48, 69, 51, 72, 61, 70, 46, 63];
+        return `<div class="chart" role="img" aria-label="نمودار مقایسه رزروهای این هفته با هفته گذشته">${current.map((height, index) => `<div class="chart-column"><span class="bar" style="height:${height}%"></span><span class="bar secondary" style="height:${previous[index]}%"></span></div>`).join("")}</div><div class="chart-labels"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span></div><div class="legend"><span><i></i>این هفته</span><span><i></i>هفته گذشته</span></div>`;
+      }
 
-    function dashboardPage() {
-      const recent = bookings.slice(0, 4);
-      return `${pageHeader("پنل مدیریت مجموعه", "داشبورد", "خلاصه وضعیت مجموعه برای امروز", '<button class="button primary" type="button" data-action="new-booking">＋　رزرو جدید</button>')}
+      function dashboardPage() {
+        const recent = bookings.slice(0, 4);
+        return `${pageHeader("پنل مدیریت مجموعه", "داشبورد", "خلاصه وضعیت مجموعه برای امروز", '<button class="button primary" type="button" data-action="new-booking">＋　رزرو جدید</button>')}
         <div class="stats-grid">
           ${statCard("▣", "نوبت‌های امروز", "۲۰", "↑ ۱۲٪ نسبت به هفته قبل")}
           ${statCard("▤", "زمین‌های فعال", "۱۰", "در ۴ رشته ورزشی")}
@@ -366,264 +1386,376 @@
           <section class="panel"><div class="panel-header"><div><h2>وضعیت زمین‌ها</h2><p>آماده پذیرش رزرو</p></div><button class="text-link" type="button" data-page="venues">مدیریت زمین‌ها ←</button></div><div class="venue-list">${venues.map((venue, index) => `<div class="venue-row"><span><span class="venue-name">${venue.name}</span><span class="venue-type">${venue.courts.length} زمین · ${venue.color}</span></span><span class="venue-capacity">${[3, 2, 4, 1][index]} سانس آزاد</span></div>`).join("")}</div></section>
         </div>
         <section class="panel" style="margin-top:15px"><div class="panel-header"><div><h2>آخرین نوبت‌ها</h2><p>رزروهای ثبت‌شده امروز</p></div><button class="text-link" type="button" data-page="bookings">همه نوبت‌ها ←</button></div><div class="table-wrap"><table><thead><tr><th>مشتری</th><th>زمین</th><th>ساعت</th><th>وضعیت</th><th>مبلغ</th></tr></thead><tbody>${bookingRows(recent)}</tbody></table></div></section>`;
-    }
+      }
 
-    function bookingsPage() {
-      const query = state.search.trim().toLocaleLowerCase("fa");
-      const filtered = bookings.filter((booking) => {
-        const filterMatches = state.bookingFilter === "all" || booking.status === state.bookingFilter;
-        const searchMatches = !query || [booking.name, booking.phone, booking.venue].some((value) => value.toLocaleLowerCase("fa").includes(query));
-        return filterMatches && searchMatches;
-      });
-      const filters = [["all", "همه"], ["confirmed", "تأیید شده"], ["pending", "در انتظار تأیید"], ["cancelled", "لغو شده"]];
-      return `${pageHeader("رزرو و نوبت‌دهی", "مدیریت نوبت‌ها", "پیگیری رزروها، وضعیت پرداخت و برنامه روزانه", '<button class="button primary" type="button" data-action="new-booking">＋　ثبت نوبت</button>')}
+      function bookingsPage() {
+        const query = state.search.trim().toLocaleLowerCase("fa");
+        const filtered = bookings.filter((booking) => {
+          const filterMatches =
+            state.bookingFilter === "all" || booking.status === state.bookingFilter;
+          const searchMatches =
+            !query ||
+            [booking.name, booking.phone, booking.venue].some((value) =>
+              value.toLocaleLowerCase("fa").includes(query),
+            );
+          return filterMatches && searchMatches;
+        });
+        const filters = [
+          ["all", "همه"],
+          ["confirmed", "تأیید شده"],
+          ["pending", "در انتظار تأیید"],
+          ["cancelled", "لغو شده"],
+        ];
+        return `${pageHeader("رزرو و نوبت‌دهی", "مدیریت نوبت‌ها", "پیگیری رزروها، وضعیت پرداخت و برنامه روزانه", '<button class="button primary" type="button" data-action="new-booking">＋　ثبت نوبت</button>')}
         <section class="panel"><div class="toolbar"><div class="toolbar-group">${filters.map(([id, label]) => `<button class="filter-chip ${state.bookingFilter === id ? "active" : ""}" type="button" data-filter="${id}">${label}</button>`).join("")}</div><button class="button soft" type="button" data-action="export-bookings">↓　خروجی نمونه</button></div>
         <div class="table-wrap"><table><thead><tr><th>مشتری / تلفن</th><th>زمین</th><th>ساعت</th><th>وضعیت</th><th>مبلغ</th></tr></thead><tbody>${bookingRows(filtered)}</tbody></table></div></section>
         <div class="grid-2">
-          <section class="panel"><div class="panel-header"><div><h2>نوبت‌های در انتظار</h2><p>برای تأیید با مشتری هماهنگ کنید</p></div><span class="badge pending">${formatNumber(bookings.filter(item => item.status === "pending").length)} نوبت</span></div><div class="venue-list">${bookings.filter(item => item.status === "pending").map(item => `<div class="venue-row"><span><span class="venue-name">${escapeHtml(item.name)}</span><span class="venue-type">${escapeHtml(item.venue)} · ${escapeHtml(item.time)}</span></span><button class="button soft" type="button" data-action="confirm-booking" data-id="${item.id}">تأیید</button></div>`).join("") || '<div class="empty">نوبت معوقی وجود ندارد.</div>'}</div></section>
+          <section class="panel"><div class="panel-header"><div><h2>نوبت‌های در انتظار</h2><p>برای تأیید با مشتری هماهنگ کنید</p></div><span class="badge pending">${formatNumber(bookings.filter((item) => item.status === "pending").length)} نوبت</span></div><div class="venue-list">${
+                  bookings
+                    .filter((item) => item.status === "pending")
+                    .map(
+                      (item) =>
+                        `<div class="venue-row"><span><span class="venue-name">${escapeHtml(item.name)}</span><span class="venue-type">${escapeHtml(item.venue)} · ${escapeHtml(item.time)}</span></span><button class="button soft" type="button" data-action="confirm-booking" data-id="${item.id}">تأیید</button></div>`,
+                    )
+                    .join("") || '<div class="empty">نوبت معوقی وجود ندارد.</div>'
+                }</div></section>
           <section class="panel"><div class="panel-header"><div><h2>راهنمای دمو</h2><p>این بخش فقط با اطلاعات نمونه کار می‌کند.</p></div></div><p class="page-subtitle">نوبت تازه اضافه کنید، وضعیت را فیلتر کنید یا یک رزرو را تأیید کنید. تغییرات در همین صفحه می‌مانند و با تازه‌سازی پاک می‌شوند.</p></section>
         </div>`;
-    }
+      }
 
-    function venuesPage() {
-      const venue = venues.find((item) => item.id === state.selectedVenue) || venues[0];
-      return `${pageHeader("برنامه‌ریزی و ظرفیت", "مدیریت زمین‌ها", "وضعیت سانس‌ها را بررسی و برنامه مجموعه را تنظیم کنید", '<button class="button soft" type="button" data-action="save-schedule">ذخیره برنامه</button>')}
-        <section class="panel"><div class="panel-header"><div><h2>رشته‌های ورزشی</h2><p>برای مشاهده برنامه، یک رشته را انتخاب کنید.</p></div><span class="badge">●　فعال</span></div><div class="venue-tabs">${venues.map(item => `<button type="button" class="venue-tab ${item.id === venue.id ? "active" : ""}" data-venue="${item.id}">${item.name} <span class="subtext">${item.courts.length} زمین</span></button>`).join("")}</div>
+      function venuesPage() {
+        const venue =
+          venues.find((item) => item.id === state.selectedVenue) || venues[0];
+        return `${pageHeader("برنامه‌ریزی و ظرفیت", "مدیریت زمین‌ها", "وضعیت سانس‌ها را بررسی و برنامه مجموعه را تنظیم کنید", '<button class="button soft" type="button" data-action="save-schedule">ذخیره برنامه</button>')}
+        <section class="panel"><div class="panel-header"><div><h2>رشته‌های ورزشی</h2><p>برای مشاهده برنامه، یک رشته را انتخاب کنید.</p></div><span class="badge">●　فعال</span></div><div class="venue-tabs">${venues.map((item) => `<button type="button" class="venue-tab ${item.id === venue.id ? "active" : ""}" data-venue="${item.id}">${item.name} <span class="subtext">${item.courts.length} زمین</span></button>`).join("")}</div>
         <div class="toolbar"><div class="toolbar-group">${venue.courts.map((court, index) => `<span class="date-chip">${court} ${index === 0 ? "· فعال" : ""}</span>`).join("")}</div><span class="page-subtitle">دوشنبه، ۲ آذر · هر سانس ۱ ساعت</span></div>
         <div class="schedule">${slots.map((slot, index) => `<article class="slot ${slot.state}" data-slot-index="${index}"><span class="slot-time">${slot.time} – ${index < 7 ? slots[index + 1].time : "۱۶:۰۰"}</span><span class="slot-customer">${slot.customer}</span><button class="slot-action" type="button" data-action="toggle-slot" data-index="${index}">${slot.state === "open" ? "رزرو آزمایشی" : "آزاد کردن"}</button></article>`).join("")}</div></section>
         <section class="panel" style="margin-top:15px"><div class="panel-header"><div><h2>تنظیم ساعت کاری</h2><p>ساعت‌های نمونه روزانه مجموعه</p></div><span class="badge neutral">ساعت کاری</span></div><div class="toolbar"><span>شروع فعالیت</span><select id="start-hour" class="search-input" aria-label="ساعت شروع"><option selected>۰۸:۰۰</option><option>۰۷:۰۰</option><option>۰۹:۰۰</option></select><span>پایان فعالیت</span><select id="end-hour" class="search-input" aria-label="ساعت پایان"><option selected>۲۳:۰۰</option><option>۲۲:۰۰</option><option>۲۴:۰۰</option></select></div></section>`;
-    }
+      }
 
-    function cafePage() {
-      const query = state.search.trim().toLocaleLowerCase("fa");
-      const visibleProducts = products.filter(item => `${item.name} ${item.category}`.toLocaleLowerCase("fa").includes(query));
-      const cartItems = Object.entries(state.cart).filter(([, quantity]) => quantity > 0);
-      const total = cartItems.reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
-      return `${pageHeader("فروش و خدمات مجموعه", "مدیریت کافه", "منوی نمونه را ببینید و یک سفارش آزمایشی ثبت کنید", '<span class="badge">●　کافه باز است</span>')}
+      function cafePage() {
+        const query = state.search.trim().toLocaleLowerCase("fa");
+        const visibleProducts = products.filter((item) =>
+          `${item.name} ${item.category}`.toLocaleLowerCase("fa").includes(query),
+        );
+        const cartItems = Object.entries(state.cart).filter(
+          ([, quantity]) => quantity > 0,
+        );
+        const total = cartItems.reduce(
+          (sum, [id, quantity]) =>
+            sum + products.find((item) => item.id === id).price * quantity,
+          0,
+        );
+        return `${pageHeader("فروش و خدمات مجموعه", "مدیریت کافه", "منوی نمونه را ببینید و یک سفارش آزمایشی ثبت کنید", '<span class="badge">●　کافه باز است</span>')}
         <div class="grid-2" style="grid-template-columns:minmax(0,1.35fr) minmax(245px,.65fr)">
-          <section class="panel"><div class="panel-header"><div><h2>منوی کافه</h2><p>افزودن محصول، تعداد سبد را به‌روز می‌کند.</p></div><span class="badge neutral">${products.length} محصول</span></div><div class="products-grid">${visibleProducts.map(item => `<article class="product"><div><span class="product-icon" aria-hidden="true">${item.icon}</span><h3>${item.name}<small>${item.category}</small></h3></div><div class="product-bottom"><span class="price">${item.displayPrice} تومان</span><button class="add-product" type="button" aria-label="افزودن ${item.name}" data-action="add-product" data-id="${item.id}">+</button></div></article>`).join("") || '<div class="empty">محصولی پیدا نشد.</div>'}</div></section>
+          <section class="panel"><div class="panel-header"><div><h2>منوی کافه</h2><p>افزودن محصول، تعداد سبد را به‌روز می‌کند.</p></div><span class="badge neutral">${products.length} محصول</span></div><div class="products-grid">${visibleProducts.map((item) => `<article class="product"><div><span class="product-icon" aria-hidden="true">${item.icon}</span><h3>${item.name}<small>${item.category}</small></h3></div><div class="product-bottom"><span class="price">${item.displayPrice} تومان</span><button class="add-product" type="button" aria-label="افزودن ${item.name}" data-action="add-product" data-id="${item.id}">+</button></div></article>`).join("") || '<div class="empty">محصولی پیدا نشد.</div>'}</div></section>
           <section class="panel cart-panel"><div class="panel-header"><div><h2>سفارش جدید</h2><p>میز کنار زمین‌ها · پرداخت حضوری</p></div><span class="badge">${cartItems.reduce((sum, [, count]) => sum + count, 0)} قلم</span></div>
-            ${cartItems.length ? cartItems.map(([id, quantity]) => { const item = products.find(product => product.id === id); return `<div class="cart-line"><span>${item.name} × ${quantity}</span><span>${formatNumber(item.price * quantity)} <button type="button" data-action="remove-product" data-id="${id}" aria-label="حذف یک ${item.name}">−</button></span></div>`; }).join("") : '<div class="empty">هنوز محصولی به سفارش اضافه نشده.</div>'}
+            ${
+                    cartItems.length
+                      ? cartItems
+                          .map(([id, quantity]) => {
+                            const item = products.find(
+                              (product) => product.id === id,
+                            );
+                            return `<div class="cart-line"><span>${item.name} × ${quantity}</span><span>${formatNumber(item.price * quantity)} <button type="button" data-action="remove-product" data-id="${id}" aria-label="حذف یک ${item.name}">−</button></span></div>`;
+                          })
+                          .join("")
+                      : '<div class="empty">هنوز محصولی به سفارش اضافه نشده.</div>'
+                  }
             <div class="cart-total"><span>جمع سفارش</span><span>${formatNumber(total)} تومان</span></div><button class="button primary" style="width:100%" type="button" data-action="checkout" ${cartItems.length ? "" : "disabled"}>ثبت سفارش آزمایشی</button>
           </section>
         </div>
         <section class="panel" style="margin-top:15px"><div class="panel-header"><div><h2>خلاصه فروش امروز</h2><p>اطلاعات نمونه کافه</p></div><button class="text-link" type="button" data-page="reports">گزارش کامل ←</button></div><div class="report-summary"><div class="report-total"><span>فروش امروز</span><strong>۲٬۸۵۰٬۰۰۰ تومان</strong></div><div class="report-total"><span>تعداد سفارش</span><strong>۲۶</strong></div><div class="report-total"><span>میانگین سفارش</span><strong>۱۰۹٬۶۰۰</strong></div></div></section>`;
-    }
+      }
 
-    function membersPage() {
-      const query = state.search.trim().toLocaleLowerCase("fa");
-      const filtered = members.filter(item => `${item.name} ${item.phone} ${item.plan}`.toLocaleLowerCase("fa").includes(query));
-      return `${pageHeader("مشتریان و باشگاه", "مشتریان و اعضا", "دسترسی به اطلاعات اعضا و خلاصه فعالیت آن‌ها", '<button class="button primary" type="button" data-action="add-member">＋　عضو جدید</button>')}
+      function membersPage() {
+        const query = state.search.trim().toLocaleLowerCase("fa");
+        const filtered = members.filter((item) =>
+          `${item.name} ${item.phone} ${item.plan}`
+            .toLocaleLowerCase("fa")
+            .includes(query),
+        );
+        return `${pageHeader("مشتریان و باشگاه", "مشتریان و اعضا", "دسترسی به اطلاعات اعضا و خلاصه فعالیت آن‌ها", '<button class="button primary" type="button" data-action="add-member">＋　عضو جدید</button>')}
         <div class="stats-grid">${statCard("♙", "کل اعضا", "۳۴۰", "۲۴ عضو تازه این ماه")}${statCard("◎", "عضویت فعال", "۲۸۶", "۸۴٪ اعضا")}${statCard("▣", "کلاس‌های امروز", "۸", "۴ مربی فعال")}${statCard("↗", "مراجعه امروز", "۷۲", "در ۱۰ زمین")}</div>
-        <section class="panel"><div class="panel-header"><div><h2>فهرست اعضا</h2><p>${formatNumber(filtered.length)} عضو از ${formatNumber(members.length)} نمونه</p></div><span class="badge">عضویت فعال</span></div><div class="members-grid">${filtered.map(member => `<article class="member-card"><span class="member-avatar">${escapeHtml(member.initials)}</span><span><strong>${escapeHtml(member.name)}</strong><small>${escapeHtml(member.phone)}</small><small>${escapeHtml(member.plan)} · ${escapeHtml(member.visits)}</small></span></article>`).join("") || '<div class="empty">عضوی پیدا نشد.</div>'}</div></section>`;
-    }
+        <section class="panel"><div class="panel-header"><div><h2>فهرست اعضا</h2><p>${formatNumber(filtered.length)} عضو از ${formatNumber(members.length)} نمونه</p></div><span class="badge">عضویت فعال</span></div><div class="members-grid">${filtered.map((member) => `<article class="member-card"><span class="member-avatar">${escapeHtml(member.initials)}</span><span><strong>${escapeHtml(member.name)}</strong><small>${escapeHtml(member.phone)}</small><small>${escapeHtml(member.plan)} · ${escapeHtml(member.visits)}</small></span></article>`).join("") || '<div class="empty">عضوی پیدا نشد.</div>'}</div></section>`;
+      }
 
-    function maintenancePage() {
-      return `${pageHeader("نگهداری و پشتیبانی", "تجهیزات و تعمیرات", "ثبت و پیگیری وضعیت تجهیزات مجموعه", '<button class="button primary" type="button" data-action="new-maintenance">＋　ثبت درخواست</button>')}
+      function maintenancePage() {
+        return `${pageHeader("نگهداری و پشتیبانی", "تجهیزات و تعمیرات", "ثبت و پیگیری وضعیت تجهیزات مجموعه", '<button class="button primary" type="button" data-action="new-maintenance">＋　ثبت درخواست</button>')}
         <div class="stats-grid">${statCard("⚙", "کل درخواست‌ها", "۱۲", "در این ماه")}${statCard("◷", "در انتظار", "۳", "نیازمند پیگیری")}${statCard("↻", "در حال انجام", "۲", "تعمیرکار مجموعه")}${statCard("✓", "تکمیل‌شده", "۷", "در این ماه")}</div>
-        <section class="panel"><div class="panel-header"><div><h2>درخواست‌های اخیر</h2><p>وضعیت نمونه تجهیزات مجموعه</p></div><span class="badge neutral">آخرین بروزرسانی: امروز</span></div><div class="table-wrap"><table><thead><tr><th>عنوان درخواست</th><th>مکان</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${maintenanceItems.map(item => `<tr><td class="customer">${escapeHtml(item.title)}</td><td>${escapeHtml(item.place)}</td><td>${escapeHtml(item.date)}</td><td><span class="badge ${item.status === "done" ? "" : "pending"}">${item.status === "done" ? "تکمیل‌شده" : item.status === "in-progress" ? "در حال انجام" : "در انتظار"}</span></td><td>${item.status !== "done" ? `<button class="button soft" type="button" data-action="complete-maintenance" data-id="${item.id}">تکمیل شد</button>` : "—"}</td></tr>`).join("")}</tbody></table></div></section>
+        <section class="panel"><div class="panel-header"><div><h2>درخواست‌های اخیر</h2><p>وضعیت نمونه تجهیزات مجموعه</p></div><span class="badge neutral">آخرین بروزرسانی: امروز</span></div><div class="table-wrap"><table><thead><tr><th>عنوان درخواست</th><th>مکان</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${maintenanceItems.map((item) => `<tr><td class="customer">${escapeHtml(item.title)}</td><td>${escapeHtml(item.place)}</td><td>${escapeHtml(item.date)}</td><td><span class="badge ${item.status === "done" ? "" : "pending"}">${item.status === "done" ? "تکمیل‌شده" : item.status === "in-progress" ? "در حال انجام" : "در انتظار"}</span></td><td>${item.status !== "done" ? `<button class="button soft" type="button" data-action="complete-maintenance" data-id="${item.id}">تکمیل شد</button>` : "—"}</td></tr>`).join("")}</tbody></table></div></section>
         <section class="panel" style="margin-top:15px"><div class="panel-header"><div><h2>یادآوری نگهداری دوره‌ای</h2><p>برای حفظ کیفیت خدمات، تجهیزات را مرتب بررسی کنید.</p></div><span class="badge pending">۲ یادآوری</span></div><div class="venue-list"><div class="venue-row"><span class="venue-name">سرویس ماهانه زمین پدل</span><span class="venue-type">۳ روز دیگر · مسئول: تیم فنی</span></div><div class="venue-row"><span class="venue-name">بررسی نور سالن اسکواش</span><span class="venue-type">۶ روز دیگر · مسئول: تیم فنی</span></div></div></section>`;
-    }
+      }
 
-    function reportsPage() {
-      return `${pageHeader("گزارش و تحلیل", "گزارش‌های مالی", "مرور فروش و عملکرد زمین‌ها در مجموعه", '<select id="report-period" class="date-chip" aria-label="بازه گزارش"><option>این هفته</option><option>این ماه</option><option>امروز</option></select>')}
+      function reportsPage() {
+        return `${pageHeader("گزارش و تحلیل", "گزارش‌های مالی", "مرور فروش و عملکرد زمین‌ها در مجموعه", '<select id="report-period" class="date-chip" aria-label="بازه گزارش"><option>این هفته</option><option>این ماه</option><option>امروز</option></select>')}
         <div class="report-summary"><div class="report-total"><span>فروش کل این ماه</span><strong>۱۸۴٬۶۰۰٬۰۰۰ تومان</strong></div><div class="report-total"><span>فروش زمین‌ها</span><strong>۱۴۲٬۳۰۰٬۰۰۰ تومان</strong></div><div class="report-total"><span>فروش کافه</span><strong>۴۲٬۳۰۰٬۰۰۰ تومان</strong></div></div>
         <div class="grid-2"><section class="panel"><div class="panel-header"><div><h2>فروش روزانه</h2><p>مقایسه با دوره قبل</p></div><button class="button soft" type="button" data-action="export-report">↓　دریافت گزارش</button></div>${chartMarkup()}</section>
         <section class="panel"><div class="panel-header"><div><h2>تفکیک درآمد</h2><p>سهم بخش‌های مختلف از فروش</p></div></div><div class="venue-list"><div class="venue-row"><span class="venue-name">رزرو زمین‌ها</span><span class="badge">۷۷٪　۱۴۲٫۳ م</span></div><div class="venue-row"><span class="venue-name">فروش کافه</span><span class="badge pending">۲۳٪　۴۲٫۳ م</span></div><div class="venue-row"><span class="venue-name">میانگین هر رزرو</span><span class="venue-capacity">۹۸۰٬۰۰۰ تومان</span></div></div></section></div>
         <section class="panel" style="margin-top:15px"><div class="panel-header"><div><h2>عملکرد زمین‌ها</h2><p>تعداد رزرو و درآمد ماهانه نمونه</p></div></div><div class="table-wrap"><table><thead><tr><th>زمین</th><th>تعداد رزرو</th><th>ساعت پرتقاضا</th><th>درآمد</th><th>ضریب استفاده</th></tr></thead><tbody><tr><td>پدل A</td><td>۸۸</td><td>۱۸:۰۰ تا ۲۱:۰۰</td><td>۴۲٬۸۰۰٬۰۰۰ تومان</td><td>۸۸٪</td></tr><tr><td>تنیس A</td><td>۶۷</td><td>۱۷:۰۰ تا ۲۰:۰۰</td><td>۳۶٬۵۰۰٬۰۰۰ تومان</td><td>۷۲٪</td></tr><tr><td>اسکواش A</td><td>۵۲</td><td>۱۶:۰۰ تا ۱۹:۰۰</td><td>۲۸٬۷۰۰٬۰۰۰ تومان</td><td>۶۱٪</td></tr></tbody></table></div></section>`;
-    }
+      }
 
-    function render() {
-      renderNavigation();
-      const pages = {
-        dashboard: dashboardPage,
-        bookings: bookingsPage,
-        venues: venuesPage,
-        cafe: cafePage,
-        members: membersPage,
-        maintenance: maintenancePage,
-        reports: reportsPage,
-      };
-      app.innerHTML = pages[state.page]();
-      document.querySelector("#global-search").value = state.search;
-      document.title = `${navigationItems.find(item => item.id === state.page).label} | دموی Sports`;
-      document.querySelector("#sidebar").classList.remove("open");
-      const mobileMenu = document.querySelector(".mobile-menu");
-      mobileMenu.setAttribute("aria-expanded", "false");
-      mobileMenu.setAttribute("aria-label", "باز کردن منو");
-    }
+      function render() {
+        renderNavigation();
+        const pages = {
+          dashboard: dashboardPage,
+          bookings: bookingsPage,
+          venues: venuesPage,
+          cafe: cafePage,
+          members: membersPage,
+          maintenance: maintenancePage,
+          reports: reportsPage,
+        };
+        app.innerHTML = pages[state.page]();
+        document.querySelector("#global-search").value = state.search;
+        document.title = `${navigationItems.find((item) => item.id === state.page).label} | دموی clubmate`;
+        document.querySelector("#sidebar").classList.remove("open");
+        const mobileMenu = document.querySelector(".mobile-menu");
+        mobileMenu.setAttribute("aria-expanded", "false");
+        mobileMenu.setAttribute("aria-label", "باز کردن منو");
+      }
 
-    function openBookingDialog() {
-      dialog.innerHTML = `<form class="dialog-body" id="booking-form"><h2>ثبت نوبت آزمایشی</h2><div class="form-grid">
+      function openBookingDialog() {
+        dialog.innerHTML = `<form class="dialog-body" id="booking-form"><h2>ثبت نوبت آزمایشی</h2><div class="form-grid">
         <div class="form-field"><label for="booking-name">نام مشتری</label><input id="booking-name" name="name" required placeholder="نام مشتری"></div>
         <div class="form-field"><label for="booking-phone">شماره تماس</label><input id="booking-phone" name="phone" required inputmode="tel" placeholder="۰۹۱۲..."></div>
         <div class="form-field"><label for="booking-venue">زمین</label><select id="booking-venue" name="venue"><option>پدل A</option><option>پدل B</option><option>تنیس A</option><option>اسکواش A</option><option>پیکل‌بال</option></select></div>
         <div class="form-field"><label for="booking-time">سانس</label><select id="booking-time" name="time"><option>۱۶:۰۰ تا ۱۷:۰۰</option><option>۱۷:۰۰ تا ۱۸:۰۰</option><option>۱۸:۰۰ تا ۱۹:۰۰</option><option>۱۹:۰۰ تا ۲۰:۰۰</option></select></div></div>
         <div class="dialog-actions"><button class="button" type="button" data-action="close-dialog">انصراف</button><button class="button primary" type="submit">ثبت در دمو</button></div></form>`;
-      dialog.showModal();
-    }
+        dialog.showModal();
+      }
 
-    function openMemberDialog() {
-      dialog.innerHTML = `<form class="dialog-body" id="member-form"><h2>افزودن عضو نمونه</h2><div class="form-grid">
+      function openMemberDialog() {
+        dialog.innerHTML = `<form class="dialog-body" id="member-form"><h2>افزودن عضو نمونه</h2><div class="form-grid">
         <div class="form-field"><label for="member-name">نام و نام خانوادگی</label><input id="member-name" name="name" required placeholder="نام عضو"></div>
         <div class="form-field"><label for="member-phone">شماره تماس</label><input id="member-phone" name="phone" required inputmode="tel" placeholder="۰۹۱۲..."></div>
         <div class="form-field"><label for="member-plan">نوع عضویت</label><select id="member-plan" name="plan"><option>عضویت ماهانه</option><option>عضویت نقره‌ای</option><option>عضویت طلایی</option></select></div></div>
         <div class="dialog-actions"><button class="button" type="button" data-action="close-dialog">انصراف</button><button class="button primary" type="submit">افزودن به دمو</button></div></form>`;
-      dialog.showModal();
-    }
+        dialog.showModal();
+      }
 
-    function openMaintenanceDialog() {
-      dialog.innerHTML = `<form class="dialog-body" id="maintenance-form"><h2>ثبت درخواست تعمیر نمونه</h2><div class="form-grid">
+      function openMaintenanceDialog() {
+        dialog.innerHTML = `<form class="dialog-body" id="maintenance-form"><h2>ثبت درخواست تعمیر نمونه</h2><div class="form-grid">
         <div class="form-field"><label for="maintenance-title">شرح درخواست</label><input id="maintenance-title" name="title" required placeholder="مثلاً بررسی تور زمین"></div>
         <div class="form-field"><label for="maintenance-place">مکان</label><select id="maintenance-place" name="place"><option>زمین پدل A</option><option>زمین تنیس A</option><option>سالن اسکواش</option><option>کافه مجموعه</option></select></div></div>
         <div class="dialog-actions"><button class="button" type="button" data-action="close-dialog">انصراف</button><button class="button primary" type="submit">ثبت درخواست</button></div></form>`;
-      dialog.showModal();
-    }
+        dialog.showModal();
+      }
 
-    function addBooking(form) {
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const phone = String(data.get("phone") || "").trim();
-      if (!name || !phone) return;
-      bookings.unshift({ id: String(129 + bookings.length - 5), name, phone, venue: data.get("venue"), time: data.get("time"), status: "pending", amount: "۹۰۰٬۰۰۰" });
-      state.bookingFilter = "all";
-      dialog.close();
-      render();
-      showToast("نوبت نمونه با موفقیت ثبت شد.");
-    }
-
-    function exportCsv() {
-      const rows = [["مشتری", "تلفن", "زمین", "ساعت", "وضعیت", "مبلغ"], ...bookings.map(item => [item.name, item.phone, item.venue, item.time, statusLabel[item.status], item.amount])];
-      const csv = "\uFEFF" + rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-      link.download = "sports-demo-bookings.csv";
-      link.click();
-      URL.revokeObjectURL(link.href);
-      showToast("فایل گزارش نمونه آماده شد.");
-    }
-
-    function exportReportCsv() {
-      const rows = [
-        ["بخش", "تعداد", "مبلغ فروش (تومان)"],
-        ["رزرو زمین‌ها", "۲۰۷", "۱۴۲۳۰۰۰۰۰"],
-        ["فروش کافه", "۳۸۷", "۴۲۳۰۰۰۰۰"],
-        ["جمع کل", "۵۹۴", "۱۸۴۶۰۰۰۰۰"],
-      ];
-      const csv = "\uFEFF" + rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-      link.download = "sports-demo-report.csv";
-      link.click();
-      URL.revokeObjectURL(link.href);
-      showToast("گزارش فروش نمونه دریافت شد.");
-    }
-
-    sideNav.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-page]");
-      if (button) { state.page = button.dataset.page; state.search = ""; render(); }
-    });
-
-    app.addEventListener("click", (event) => {
-      const pageButton = event.target.closest("[data-page]");
-      if (pageButton) { state.page = pageButton.dataset.page; state.search = ""; render(); return; }
-      const filterButton = event.target.closest("[data-filter]");
-      if (filterButton) { state.bookingFilter = filterButton.dataset.filter; render(); return; }
-      const venueButton = event.target.closest("[data-venue]");
-      if (venueButton) { state.selectedVenue = venueButton.dataset.venue; render(); return; }
-      const button = event.target.closest("[data-action]");
-      if (!button) return;
-      const { action, id } = button.dataset;
-      if (action === "new-booking") openBookingDialog();
-      if (action === "close-dialog") dialog.close();
-      if (action === "export-bookings") exportCsv();
-      if (action === "export-report") exportReportCsv();
-      if (action === "confirm-booking") {
-        const booking = bookings.find(item => item.id === id);
-        if (booking) booking.status = "confirmed";
-        render();
-        showToast("رزرو نمونه تأیید شد.");
-      }
-      if (action === "add-product") {
-        state.cart[id] = (state.cart[id] || 0) + 1;
-        render();
-      }
-      if (action === "remove-product") {
-        state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1);
-        render();
-      }
-      if (action === "checkout") {
-        if (!Object.values(state.cart).some(count => count > 0)) return;
-        state.cart = {};
-        render();
-        showToast("سفارش نمونه ثبت شد؛ پرداخت واقعی انجام نشد.");
-      }
-      if (action === "toggle-slot") {
-        const slot = slots[Number(button.dataset.index)];
-        slot.state = slot.state === "open" ? "reserved" : "open";
-        slot.customer = slot.state === "open" ? "رزرو آزاد" : "رزرو آزمایشی";
-        render();
-        showToast(slot.state === "open" ? "سانس آزاد شد." : "سانس نمونه رزرو شد.");
-      }
-      if (action === "save-schedule") showToast("برنامه نمونه ذخیره شد.");
-      if (action === "complete-maintenance") {
-        const item = maintenanceItems.find(entry => String(entry.id) === id);
-        if (item) item.status = "done";
-        render();
-        showToast("درخواست تعمیر نمونه تکمیل شد.");
-      }
-      if (action === "new-maintenance") {
-        openMaintenanceDialog();
-      }
-      if (action === "add-member") openMemberDialog();
-    });
-
-    dialog.addEventListener("submit", (event) => {
-      if (event.target.id === "booking-form") {
-        event.preventDefault();
-        addBooking(event.target);
-      }
-      if (event.target.id === "member-form") {
-        event.preventDefault();
-        const data = new FormData(event.target);
+      function addBooking(form) {
+        const data = new FormData(form);
         const name = String(data.get("name") || "").trim();
         const phone = String(data.get("phone") || "").trim();
         if (!name || !phone) return;
-        members.unshift({ name, phone, plan: String(data.get("plan")), visits: "۰ مراجعه", initials: name.slice(0, 2) });
+        bookings.unshift({
+          id: String(129 + bookings.length - 5),
+          name,
+          phone,
+          venue: data.get("venue"),
+          time: data.get("time"),
+          status: "pending",
+          amount: "۹۰۰٬۰۰۰",
+        });
+        state.bookingFilter = "all";
         dialog.close();
         render();
-        showToast("عضو نمونه به فهرست اضافه شد.");
+        showToast("نوبت نمونه با موفقیت ثبت شد.");
       }
-      if (event.target.id === "maintenance-form") {
-        event.preventDefault();
-        const data = new FormData(event.target);
-        const title = String(data.get("title") || "").trim();
-        if (!title) return;
-        maintenanceItems.unshift({ id: Date.now(), title, place: String(data.get("place")), date: "همین حالا", status: "pending" });
-        dialog.close();
-        render();
-        showToast("درخواست نمونه ثبت شد.");
-      }
-    });
 
-    document.querySelector("#global-search").addEventListener("input", (event) => {
-      state.search = event.target.value;
-      const cursorPosition = event.target.selectionStart;
+      function exportCsv() {
+        const rows = [
+          ["مشتری", "تلفن", "زمین", "ساعت", "وضعیت", "مبلغ"],
+          ...bookings.map((item) => [
+            item.name,
+            item.phone,
+            item.venue,
+            item.time,
+            statusLabel[item.status],
+            item.amount,
+          ]),
+        ];
+        const csv =
+          "\uFEFF" +
+          rows
+            .map((row) =>
+              row
+                .map((value) => `"${String(value).replaceAll('"', '""')}"`)
+                .join(","),
+            )
+            .join("\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        );
+        link.download = "clubmate-demo-bookings.csv";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast("فایل گزارش نمونه آماده شد.");
+      }
+
+      function exportReportCsv() {
+        const rows = [
+          ["بخش", "تعداد", "مبلغ فروش (تومان)"],
+          ["رزرو زمین‌ها", "۲۰۷", "۱۴۲۳۰۰۰۰۰"],
+          ["فروش کافه", "۳۸۷", "۴۲۳۰۰۰۰۰"],
+          ["جمع کل", "۵۹۴", "۱۸۴۶۰۰۰۰۰"],
+        ];
+        const csv =
+          "\uFEFF" +
+          rows
+            .map((row) =>
+              row
+                .map((value) => `"${String(value).replaceAll('"', '""')}"`)
+                .join(","),
+            )
+            .join("\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        );
+        link.download = "clubmate-demo-report.csv";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast("گزارش فروش نمونه دریافت شد.");
+      }
+
+      sideNav.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-page]");
+        if (button) {
+          state.page = button.dataset.page;
+          state.search = "";
+          render();
+        }
+      });
+
+      app.addEventListener("click", (event) => {
+        const pageButton = event.target.closest("[data-page]");
+        if (pageButton) {
+          state.page = pageButton.dataset.page;
+          state.search = "";
+          render();
+          return;
+        }
+        const filterButton = event.target.closest("[data-filter]");
+        if (filterButton) {
+          state.bookingFilter = filterButton.dataset.filter;
+          render();
+          return;
+        }
+        const venueButton = event.target.closest("[data-venue]");
+        if (venueButton) {
+          state.selectedVenue = venueButton.dataset.venue;
+          render();
+          return;
+        }
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const { action, id } = button.dataset;
+        if (action === "new-booking") openBookingDialog();
+        if (action === "close-dialog") dialog.close();
+        if (action === "export-bookings") exportCsv();
+        if (action === "export-report") exportReportCsv();
+        if (action === "confirm-booking") {
+          const booking = bookings.find((item) => item.id === id);
+          if (booking) booking.status = "confirmed";
+          render();
+          showToast("رزرو نمونه تأیید شد.");
+        }
+        if (action === "add-product") {
+          state.cart[id] = (state.cart[id] || 0) + 1;
+          render();
+        }
+        if (action === "remove-product") {
+          state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1);
+          render();
+        }
+        if (action === "checkout") {
+          if (!Object.values(state.cart).some((count) => count > 0)) return;
+          state.cart = {};
+          render();
+          showToast("سفارش نمونه ثبت شد؛ پرداخت واقعی انجام نشد.");
+        }
+        if (action === "toggle-slot") {
+          const slot = slots[Number(button.dataset.index)];
+          slot.state = slot.state === "open" ? "reserved" : "open";
+          slot.customer = slot.state === "open" ? "رزرو آزاد" : "رزرو آزمایشی";
+          render();
+          showToast(slot.state === "open" ? "سانس آزاد شد." : "سانس نمونه رزرو شد.");
+        }
+        if (action === "save-schedule") showToast("برنامه نمونه ذخیره شد.");
+        if (action === "complete-maintenance") {
+          const item = maintenanceItems.find((entry) => String(entry.id) === id);
+          if (item) item.status = "done";
+          render();
+          showToast("درخواست تعمیر نمونه تکمیل شد.");
+        }
+        if (action === "new-maintenance") {
+          openMaintenanceDialog();
+        }
+        if (action === "add-member") openMemberDialog();
+      });
+
+      dialog.addEventListener("submit", (event) => {
+        if (event.target.id === "booking-form") {
+          event.preventDefault();
+          addBooking(event.target);
+        }
+        if (event.target.id === "member-form") {
+          event.preventDefault();
+          const data = new FormData(event.target);
+          const name = String(data.get("name") || "").trim();
+          const phone = String(data.get("phone") || "").trim();
+          if (!name || !phone) return;
+          members.unshift({
+            name,
+            phone,
+            plan: String(data.get("plan")),
+            visits: "۰ مراجعه",
+            initials: name.slice(0, 2),
+          });
+          dialog.close();
+          render();
+          showToast("عضو نمونه به فهرست اضافه شد.");
+        }
+        if (event.target.id === "maintenance-form") {
+          event.preventDefault();
+          const data = new FormData(event.target);
+          const title = String(data.get("title") || "").trim();
+          if (!title) return;
+          maintenanceItems.unshift({
+            id: Date.now(),
+            title,
+            place: String(data.get("place")),
+            date: "همین حالا",
+            status: "pending",
+          });
+          dialog.close();
+          render();
+          showToast("درخواست نمونه ثبت شد.");
+        }
+      });
+
+      document.querySelector("#global-search").addEventListener("input", (event) => {
+        state.search = event.target.value;
+        const cursorPosition = event.target.selectionStart;
+        render();
+        const searchInput = document.querySelector("#global-search");
+        searchInput.focus();
+        searchInput.setSelectionRange(cursorPosition, cursorPosition);
+      });
+
+      document.querySelector(".mobile-menu").addEventListener("click", (event) => {
+        const sidebar = document.querySelector("#sidebar");
+        const open = !sidebar.classList.contains("open");
+        sidebar.classList.toggle("open", open);
+        event.currentTarget.setAttribute("aria-expanded", String(open));
+        event.currentTarget.setAttribute(
+          "aria-label",
+          open ? "بستن منو" : "باز کردن منو",
+        );
+      });
+
       render();
-      const searchInput = document.querySelector("#global-search");
-      searchInput.focus();
-      searchInput.setSelectionRange(cursorPosition, cursorPosition);
-    });
-
-    document.querySelector(".mobile-menu").addEventListener("click", (event) => {
-      const sidebar = document.querySelector("#sidebar");
-      const open = !sidebar.classList.contains("open");
-      sidebar.classList.toggle("open", open);
-      event.currentTarget.setAttribute("aria-expanded", String(open));
-      event.currentTarget.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
-    });
-
-    render();
-  </script>
-</body>
+    </script>
+  </body>
 </html>
