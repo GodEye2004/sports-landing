@@ -43,7 +43,7 @@
     .shell { display: grid; min-height: 100vh; grid-template-columns: 258px minmax(0, 1fr); }
     .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 25px 17px; background: linear-gradient(165deg, var(--navy), #102b22 70%, #173c2c); color: white; }
     .brand { display: flex; align-items: center; gap: 12px; padding: 3px 8px 25px; border-bottom: 1px solid rgb(255 255 255 / 11%); }
-    .brand-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid #718a72; border-radius: 50%; background: #e8f4eb; color: var(--navy); font-size: 19px; }
+    .brand-icon { display: block; width: 68px; height: 43px; flex: 0 0 68px; padding: 3px; border: 1px solid #718a72; border-radius: 9px; background: #e8f4eb; object-fit: contain; }
     .brand strong { display: block; color: white; font-size: 17px; }
     .brand small { color: #a4b9aa; font-size: 9px; letter-spacing: 1.1px; direction: ltr; display: block; }
     .side-label { margin: 24px 10px 9px; color: #92a99a; font-size: 10px; font-weight: 700; }
@@ -62,7 +62,7 @@
     .main { min-width: 0; }
     .topbar { position: sticky; z-index: 4; top: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(18px, 3vw, 40px); border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px); }
     .mobile-brand { display: none; align-items: center; gap: 8px; color: var(--navy); font-weight: 800; }
-    .mobile-brand .brand-icon { width: 34px; height: 34px; font-size: 16px; }
+    .mobile-brand .brand-icon { width: 48px; height: 32px; flex-basis: 48px; }
     .global-search { display: flex; width: min(390px, 45vw); align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 11px; background: #fafcfb; color: var(--muted); }
     .global-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
     .global-search:focus-within { border-color: #9dc5a6; box-shadow: 0 0 0 3px rgb(78 151 94 / 10%); }
@@ -220,7 +220,7 @@
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="../index.html" aria-label="بازگشت به سایت Sports">
-        <span class="brand-icon" aria-hidden="true">◉</span>
+        <img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt="">
         <span><strong>Sports</strong><small>SPORTS · MANAGEMENT</small></span>
       </a>
       <div class="side-label">مدیریت مجموعه</div>
@@ -234,7 +234,7 @@
     <div class="main">
       <header class="topbar">
         <button class="mobile-menu" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-        <a class="mobile-brand" href="../index.html"><span class="brand-icon" aria-hidden="true">◉</span> Sports</a>
+        <a class="mobile-brand" href="../index.html"><img class="brand-icon" src="../assets/tennis-swoosh-logo.png" alt=""> Sports</a>
         <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="جستجو در بخش جاری..." aria-label="جستجو در بخش جاری"></label>
         <div class="top-user"><span class="avatar">م‌م</span><span class="user-name">مدیر مجموعه<span class="user-role">حساب نمایشی</span></span></div>
       </header>
