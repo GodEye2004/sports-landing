@@ -1,5 +1,5 @@
 services:
-  sports:
+  clubmate:
     build: .
     ports:
       - "${PORT:-8880}:80"
